@@ -134,8 +134,8 @@ const wal=(c,m)=>'https://wa.me/'+String(c.wa||'').replace(/[^0-9]/g,'')+'?text=
 
 function openInfo(){const c=S.cfg,L=(u,l)=>u&&String(u).startsWith('https://')?`<a class="soc" target="_blank" rel="noopener" href="${esc(u)}">${l}</a>`:'';
  const me=who();
- S.modal=`<div class="modal" onclick="if(event.target===this){S.modal=null;render()}"><div style="text-align:center"><div style="display:flex;justify-content:center">${logo(96)}</div><h2 style="font-family:Georgia,serif;color:var(--ac)">${esc(c.name)}</h2><small>${esc(c.tag)}</small>${me?`<p>👤 ${esc(me.name)} · ${+me.visits||0} ${t('visits')}${isB(me)?`<br>🎂 ${t('gift')}`:''}</p>`:''}
- <div class="col">${S.user&&S.cur&&S.cur.mesa&&!S.cur.email?(S.guest?`<button onclick="guestOut()">👤 ${t('glogout')}</button>`:`<button class="pri" onclick="openGuest()">👤 ${t('glogin')}</button>`):''}${me?`<button onclick="openEditProfile()">✏️ Editar mis datos</button>`:''}${S.user?`<button onclick="askLogout()">⏻ ${t('logout')}</button>`:`<button class="pri" onclick="S.modal=null;render()">${t('go')}</button><button onclick="openReg()">${t('reg')}</button>`}<div class="row"><span style="flex:1">💱 ${t('cur')}</span><select style="width:100px" onchange="S.curr=this.value;S.modal=null;render()">${['MXN','USD','EUR','JPY'].filter(c=>c==='MXN'||rate(c)).map(c=>`<option ${c===S.curr?'selected':''}>${c}</option>`).join('')}</select></div><button onclick="openLang()">🌐 ${t('lang')}</button><button onclick="openHelp()">❓ ${t('help')}</button><button onclick="rep()">⚠️ ${t('report')}</button></div>
+ S.modal=`<div class="modal" onclick="if(event.target===this){S.modal=null;render()}"><div style="text-align:center"><div style="display:flex;justify-content:center">${logo(96)}</div><h2 style="font-family:Georgia,serif;color:var(--ac)">${esc(c.name)}</h2><small>${esc(c.tag)}</small>${me?`<p style="margin:8px 0">👤 <b>${esc(me.name)}</b> · ${+me.visits||0} ${t('visits')}<br><small style="color:var(--mut)">📞 ${esc(me.phone||'No registrado')} &nbsp;|&nbsp; 🎂 ${esc(me.bday||'No registrada')}</small>${isB(me)?`<br>🎂 ${t('gift')}`:''}</p>`:''}
+ <div class="col">${S.user&&S.cur&&S.cur.mesa&&!S.cur.email?(S.guest?`<button onclick="guestOut()">👤 ${t('glogout')}</button>`:`<button class="pri" onclick="openGuest()">👤 ${t('glogin')}</button>`):''}${me?`<button class="pri" onclick="openEditProfile()">✏️ Editar mis datos</button>`:''}${S.user?`<button onclick="askLogout()">⏻ ${t('logout')}</button>`:`<button class="pri" onclick="S.modal=null;render()">${t('go')}</button><button onclick="openReg()">${t('reg')}</button>`}<div class="row"><span style="flex:1">💱 ${t('cur')}</span><select style="width:100px" onchange="S.curr=this.value;S.modal=null;render()">${['MXN','USD','EUR','JPY'].filter(c=>c==='MXN'||rate(c)).map(c=>`<option ${c===S.curr?'selected':''}>${c}</option>`).join('')}</select></div><button onclick="openLang()">🌐 ${t('lang')}</button><button onclick="openHelp()">❓ ${t('help')}</button><button onclick="rep()">⚠️ ${t('report')}</button></div>
  <div class="socs">${L(c.tt,'TikTok')}${L(c.ig,'Instagram')}${L(c.fb,'Facebook')}${c.wa?`<a class="soc" target="_blank" rel="noopener" href="${wal(c,c.wam||'Hola')}">WhatsApp</a>`:''}</div></div></div>`;render()}
 function openHelp(){S.modal=`<div class="modal" onclick="if(event.target===this){S.modal=null;render()}"><div><h2>❓ ${t('help')}</h2><p>${esc(S.cfg.help||'—')}</p><button onclick="S.modal=null;render()">${t('close')}</button></div></div>`;render()}
 function rep(){if(!S.cfg.wa)return toast(t('nowa'));window.open(wal(S.cfg,'Reporte: '),'_blank')}
@@ -336,7 +336,7 @@ function cliente(){
  const cs=cats();const c=S.cat&&cs.includes(S.cat)?S.cat:cs[0];const o=mine();
  const boil=o&&o.status==='en_camino';
  const me=who();
- const infoCard=me?`<div class="card" style="text-align:left;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+ const infoCard=(me&&(!me.phone||!me.bday))?`<div class="card" style="text-align:left;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
    <div>
      <b>👤 ${esc(me.name||'Cliente')}</b> <span class="tag">${+me.visits||0} ${t('visits')}</span> ${isB(me)?'🎂':''}
      <div class="ds" style="margin-top:4px">
@@ -344,7 +344,7 @@ function cliente(){
        🎂 Cumpleaños: <b>${esc(me.bday||'No registrada')}</b>
      </div>
    </div>
-   <button class="pri" onclick="openEditProfile()">✏️ ${!me.phone||!me.bday?'Completar datos':'Editar datos'}</button>
+   <button class="pri" onclick="openEditProfile()">✏️ Completar datos</button>
  </div>`:'';
 
  return `<div class="side">${cs.map(x=>`<button class="${x===c?'on':''}" onclick="S.cat='${esc(x)}';render()">${esc(x)}</button>`).join('')}
