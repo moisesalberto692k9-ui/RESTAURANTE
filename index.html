@@ -75,17 +75,89 @@ const DEF=[
 {id:'d5',cat:'Infantil',name:'Mini pizza',price:85,emoji:'🍕',ing:['Masa','Queso','Salsa']},
 {id:'d6',cat:'Postres',name:'Tiramisú',price:75,emoji:'🍰',ing:['Mascarpone','Café','Bizcocho','Cacao','Huevo']},
 {id:'d7',cat:'Bebidas',name:'Limonada',price:35,emoji:'🍋',ing:['Limón','Agua','Azúcar']}];
-const S={curr:'MXN',staff:[],accts:[],custs:[],cur:null,mesa:null,user:null,lang:'es',role:'cliente',menu:DEF,orders:[],cfg:{name:'Mi Restaurante',tag:'Sabor de casa'},cat:null,cart:[],table:'1',mine:null,db:null,local:true,seen:{},modal:null};
+const S={curr:'MXN',staff:[],accts:[],custs:[],cur:null,mesa:null,user:null,lang:'es',role:'cliente',menu:DEF,orders:[],cfg:{name:'Mi Restaurante',tag:'Sabor de casa'},cat:null,cart:[],table:'1',mine:null,db:null,local:true,seen:{},modal:null,trCache:{}};
 const $=s=>document.querySelector(s);
-const LN={es:'Español',en:'English',zh:'中文'};
-const T={es:{ing:'Ingredientes',add:'Agregar al carrito',close:'Cerrar',your:'Tu pedido',empty:'Carrito vacío',table:'Mesa',total:'Total',order:'Pedir',pot:'Tu olla',sent:'Pedido enviado',cook:'Cocinándose…',way:'¡En camino!',added:'Agregado 🛒'},
-en:{ing:'Ingredients',add:'Add to cart',close:'Close',your:'Your order',empty:'Cart is empty',table:'Table',total:'Total',order:'Order',pot:'Your pot',sent:'Order sent',cook:'Cooking…',way:'On the way!',added:'Added 🛒'},
-zh:{ing:'配料',add:'加入购物车',close:'关闭',your:'您的订单',empty:'购物车为空',table:'桌号',total:'合计',order:'下单',pot:'您的锅',sent:'订单已发送',cook:'烹饪中…',way:'上菜中!',added:'已加入 🛒'}};
-const t=k=>(T[S.lang]||T.es)[k];
-Object.assign(T.es,{user:'Usuario',pass:'Contraseña',go:'Entrar',bad:'Usuario o contraseña incorrectos'});
-Object.assign(T.en,{user:'Username',pass:'Password',go:'Log in',bad:'Wrong username or password'});
-Object.assign(T.zh,{user:'用户名',pass:'密码',go:'登录',bad:'用户名或密码错误'});
+const LN={es:'🇪🇸 Español',en:'🇺🇸 English',zh:'🇨🇳 中文',ja:'🇯🇵 日本語'};
+const T={
+es:{ing:'Ingredientes',add:'Agregar al carrito',close:'Cerrar',your:'Tu pedido',empty:'Carrito vacío',table:'Mesa',total:'Total',order:'Pedir',pot:'Tu olla',sent:'Pedido enviado',cook:'Cocinándose…',way:'¡En camino!',added:'Agregado 🛒',user:'Usuario',pass:'Contraseña',go:'Entrar',bad:'Usuario o contraseña incorrectos',sure:'¿Seguro que quieres salir?',warn:'Se cerrará tu sesión y tendrás que ingresar de nuevo.',cancel:'Cancelar',logout:'Cerrar sesión',reg:'Crear cuenta',lang:'Idioma',help:'Ayuda',report:'Reportar',nowa:'No hay WhatsApp configurado',name:'Nombre completo',email:'Correo',phone:'Teléfono',bday:'Fecha de cumpleaños',create:'Crear mi cuenta',visits:'visitas',visitsLbl:'Visitas',gift:'¡Feliz cumpleaños! Tienes un beneficio especial',welcome:'Bienvenido a',half:'Media',full:'Porción',hot:'Caliente',cold:'Frío',cur:'Moneda',glogin:'Iniciar sesión de cliente',glogout:'Cerrar sesión de cliente',google:'Continuar con Google',roleClient:'Cliente',roleWaiter:'Mesero',roleKitchen:'Cocina',roleAdmin:'Admin',roleManager:'Gerente',myData:'Mis datos de cliente',phoneLbl:'Teléfono',bdayLbl:'Cumpleaños',notReg:'No registrado',notRegF:'No registrada',completeData:'Completar datos',editData:'Editar mis datos',saveData:'Guardar datos',dataSaved:'Datos actualizados ✅',needTable:'Pide al mesero que te asigne una mesa'},
+en:{ing:'Ingredients',add:'Add to cart',close:'Close',your:'Your order',empty:'Cart is empty',table:'Table',total:'Total',order:'Order',pot:'Your pot',sent:'Order sent',cook:'Cooking…',way:'On the way!',added:'Added 🛒',user:'Username',pass:'Password',go:'Log in',bad:'Wrong username or password',sure:'Are you sure you want to log out?',warn:'You will need to log in again.',cancel:'Cancel',logout:'Log out',reg:'Sign up',lang:'Language',help:'Help',report:'Report',nowa:'WhatsApp not set up',name:'Full name',email:'Email',phone:'Phone',bday:'Birthday',create:'Create my account',visits:'visits',visitsLbl:'Visits',gift:'Happy birthday! You have a special perk',welcome:'Welcome to',half:'Half',full:'Portion',hot:'Hot',cold:'Cold',cur:'Currency',glogin:'Customer log in',glogout:'Customer log out',google:'Continue with Google',roleClient:'Customer',roleWaiter:'Waiter',roleKitchen:'Kitchen',roleAdmin:'Admin',roleManager:'Manager',myData:'My customer details',phoneLbl:'Phone',bdayLbl:'Birthday',notReg:'Not registered',notRegF:'Not registered',completeData:'Complete details',editData:'Edit my details',saveData:'Save details',dataSaved:'Details updated ✅',needTable:'Ask the waiter to assign you a table'},
+zh:{ing:'配料',add:'加入购物车',close:'关闭',your:'您的订单',empty:'购物车为空',table:'桌号',total:'合计',order:'下单',pot:'您的锅',sent:'订单已发送',cook:'烹饪中…',way:'上菜中!',added:'已加入 🛒',user:'用户名',pass:'密码',go:'登录',bad:'用户名或密码错误',sure:'确定要退出吗?',warn:'退出后需要重新登录。',cancel:'取消',logout:'退出登录',reg:'注册',lang:'语言',help:'帮助',report:'举报',nowa:'未设置WhatsApp',name:'姓名',email:'邮箱',phone:'电话',bday:'生日',create:'创建账户',visits:'次到访',visitsLbl:'到访次数',gift:'生日快乐!您有专属优惠',welcome:'欢迎光临',half:'半份',full:'整份',hot:'热',cold:'冷',cur:'货币',glogin:'顾客登录',glogout:'顾客退出',google:'使用 Google 登录',roleClient:'顾客',roleWaiter:'服务员',roleKitchen:'厨房',roleAdmin:'管理员',roleManager:'经理',myData:'我的顾客资料',phoneLbl:'电话',bdayLbl:'生日',notReg:'未登记',notRegF:'未登记',completeData:'完善资料',editData:'编辑我的资料',saveData:'保存资料',dataSaved:'资料已更新 ✅',needTable:'请让服务员为您安排桌号'},
+ja:{ing:'材料',add:'カートに追加',close:'閉じる',your:'ご注文',empty:'カートは空です',table:'テーブル',total:'合計',order:'注文する',pot:'あなたのお鍋',sent:'注文を送信しました',cook:'調理中…',way:'お持ちしています！',added:'追加しました 🛒',user:'ユーザー名',pass:'パスワード',go:'ログイン',bad:'ユーザー名またはパスワードが違います',sure:'ログアウトしますか？',warn:'ログアウトすると再度ログインが必要になります。',cancel:'キャンセル',logout:'ログアウト',reg:'新規登録',lang:'言語',help:'ヘルプ',report:'報告',nowa:'WhatsAppが設定されていません',name:'氏名',email:'メールアドレス',phone:'電話番号',bday:'生年月日',create:'アカウント作成',visits:'回来店',visitsLbl:'来店回数',gift:'お誕生日おめでとうございます！特典があります',welcome:'ようこそ',half:'ハーフ',full:'レギュラー',hot:'ホット',cold:'アイス',cur:'通貨',glogin:'お客様ログイン',glogout:'お客様ログアウト',google:'Googleで続行',roleClient:'お客様',roleWaiter:'スタッフ',roleKitchen:'キッチン',roleAdmin:'管理者',roleManager:'マネージャー',myData:'お客様情報',phoneLbl:'電話番号',bdayLbl:'生年月日',notReg:'未登録',notRegF:'未登録',completeData:'情報を入力',editData:'情報を編集',saveData:'保存する',dataSaved:'情報を更新しました ✅',needTable:'スタッフにテーブル番号の割り当てを依頼してください'}
+};
+const t=k=>(T[S.lang]||T.es)[k]||(T.es[k]||k);
 const USERS={cliente:{p:'admin',r:'cliente'},mesero:{p:'admin',r:'meseros'},cocina:{p:'admin',r:'cocina'},gerente:{p:'admin',r:'gerente'},admin:{p:'admin',r:'admin'}};
+
+/* ---- Diccionario base + Traducción automática completa ---- */
+const BUILTIN_TR={
+  'mi restaurante':{en:'My Restaurant',zh:'我的餐厅',ja:'マイレストラン'},
+  'sabor de casa':{en:'Homemade flavor',zh:'家的味道',ja:'家庭の味'},
+  'proteínas':{en:'Proteins',zh:'肉类主菜',ja:'メイン・お肉'},
+  'infantil':{en:'Kids Menu',zh:'儿童餐',ja:'キッズメニュー'},
+  'postres':{en:'Desserts',zh:'甜点',ja:'デザート'},
+  'bebidas':{en:'Drinks',zh:'饮品',ja:'ドリンク'},
+  'platos':{en:'Dishes',zh:'菜品',ja:'料理'},
+  'entradas':{en:'Starters',zh:'前菜',ja:'前菜'},
+  'sopas':{en:'Soups',zh:'汤类',ja:'スープ'},
+  'ensaladas':{en:'Salads',zh:'沙拉',ja:'サラダ'},
+  'mariscos':{en:'Seafood',zh:'海鲜',ja:'シーフード'},
+  'res a la parrilla':{en:'Grilled Beef',zh:'烤牛肉',ja:'グリルビーフ'},
+  'pollo al horno':{en:'Baked Chicken',zh:'烤鸡',ja:'ローストチキン'},
+  'camarones al ajo':{en:'Garlic Shrimp',zh:'蒜蓉虾',ja:'ガーリックシュリンプ'},
+  'nuggets con papas':{en:'Nuggets with Fries',zh:'炸鸡块配薯条',ja:'チキンナゲット＆ポテト'},
+  'mini pizza':{en:'Mini Pizza',zh:'迷你披萨',ja:'ミニピザ'},
+  'tiramisú':{en:'Tiramisu',zh:'提拉米苏',ja:'ティラミス'},
+  'limonada':{en:'Lemonade',zh:'柠檬水',ja:'レモネード'},
+  'res':{en:'Beef',zh:'牛肉',ja:'牛肉'},
+  'sal':{en:'Salt',zh:'盐',ja:'塩'},
+  'ajo':{en:'Garlic',zh:'大蒜',ja:'ニンニク'},
+  'mantequilla':{en:'Butter',zh:'黄油',ja:'バター'},
+  'pollo':{en:'Chicken',zh:'鸡肉',ja:'鶏肉'},
+  'limón':{en:'Lemon',zh:'柠檬',ja:'レモン'},
+  'hierbas':{en:'Herbs',zh:'香草',ja:'ハーブ'},
+  'camarón':{en:'Shrimp',zh:'虾',ja:'エビ'},
+  'perejil':{en:'Parsley',zh:'欧芹',ja:'パセリ'},
+  'pollo empanizado':{en:'Breaded chicken',zh:'裹粉炸鸡',ja:'衣付きチキン'},
+  'papas':{en:'Fries',zh:'薯条',ja:'フライドポテト'},
+  'masa':{en:'Dough',zh:'面团',ja:'生地'},
+  'queso':{en:'Cheese',zh:'奶酪',ja:'チーズ'},
+  'salsa':{en:'Sauce',zh:'酱汁',ja:'ソース'},
+  'mascarpone':{en:'Mascarpone',zh:'马斯卡彭奶酪',ja:'マスカルポーネ'},
+  'café':{en:'Coffee',zh:'咖啡',ja:'コーヒー'},
+  'bizcocho':{en:'Sponge cake',zh:'海绵蛋糕',ja:'スポンジケーキ'},
+  'cacao':{en:'Cocoa',zh:'可可',ja:'ココア'},
+  'huevo':{en:'Egg',zh:'鸡蛋',ja:'卵'},
+  'agua':{en:'Water',zh:'水',ja:'水'},
+  'azúcar':{en:'Sugar',zh:'糖',ja:'砂糖'}
+};
+function loadTrCache(){try{S.trCache=JSON.parse(localStorage.getItem('resto_tr_v1')||'{}')}catch(e){S.trCache={}}}
+function saveTrCache(){try{localStorage.setItem('resto_tr_v1',JSON.stringify(S.trCache))}catch(e){}}
+const TR_PENDING={};
+function tr(txt,customMap){
+  const raw=String(txt??'').trim();
+  if(!raw||S.lang==='es')return raw;
+  if(customMap&&customMap[S.lang]&&String(customMap[S.lang]).trim())return String(customMap[S.lang]).trim();
+  const low=raw.toLowerCase();
+  if(BUILTIN_TR[low]&&BUILTIN_TR[low][S.lang])return BUILTIN_TR[low][S.lang];
+  const ck=S.lang+'|'+raw;
+  if(S.trCache[ck])return S.trCache[ck];
+  if(!TR_PENDING[ck]){
+    TR_PENDING[ck]=1;
+    const tl=S.lang==='zh'?'zh-CN':S.lang;
+    fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=es&tl=${tl}&dt=t&q=${encodeURIComponent(raw)}`)
+      .then(r=>r.json())
+      .then(j=>{
+        const res=(j&&j[0]||[]).map(x=>x[0]).join('').trim();
+        if(res&&res!==raw){S.trCache[ck]=res;saveTrCache();render();}
+      }).catch(()=>{});
+  }
+  return raw;
+}
+const trName=()=>tr(S.cfg.name,S.cfg.nameTr);
+const trTag=()=>tr(S.cfg.tag,S.cfg.tagTr);
+const trCat=c=>tr(c,(S.cfg.catTr||{})[c]);
+const trItemName=m=>tr(m.name,m.nameTr);
+const trItemDesc=m=>tr(m.desc,m.descTr);
+const trIng=i=>tr(i);
 
 /* ---- Persistencia de sesión ---- */
 const AUTH_KEY='resto_auth_v1';
@@ -110,9 +182,6 @@ function loadAuth(){
 
 function login(){$('#app').innerHTML=`<header>${brand()}<div class="sp"></div><button onclick="openLang()">🌐 ${S.lang.toUpperCase()}</button></header>
 <main style="display:grid;place-items:center"><div class="card" style="width:320px;max-width:92%"><div class="em" style="font-size:48px">🍲</div><div class="row"><input id="lu" placeholder="${t('user')}" autocapitalize="none" autocomplete="off"></div><div class="row"><input id="lp" type="password" placeholder="${t('pass')}" onkeydown="if(event.key==='Enter')doLogin()"></div><p id="le" style="color:#ff8a80;min-height:20px;margin:4px 0"></p><button class="pri" style="width:100%" onclick="doLogin()">${t('go')}</button><button style="width:100%;margin-top:8px" onclick="openReg()">${t('reg')}</button>${gBtn('login')}</div></main>${S.modal||''}`}
-Object.assign(T.es,{sure:'¿Seguro que quieres salir?',warn:'Se cerrará tu sesión y tendrás que ingresar de nuevo.',cancel:'Cancelar',logout:'Cerrar sesión'});
-Object.assign(T.en,{sure:'Are you sure you want to log out?',warn:'You will need to log in again.',cancel:'Cancel',logout:'Log out'});
-Object.assign(T.zh,{sure:'确定要退出吗?',warn:'退出后需要重新登录。',cancel:'取消',logout:'退出登录'});
 
 function doLogin(){
   const u=$('#lu').value.trim().toLowerCase(),p=$('#lp').value;
@@ -124,20 +193,17 @@ function doLogin(){
   }else $('#le').textContent=t('bad');
 }
 
-Object.assign(T.es,{reg:'Crear cuenta',lang:'Idioma',help:'Ayuda',report:'Reportar',nowa:'No hay WhatsApp configurado',name:'Nombre completo',email:'Correo',phone:'Teléfono',bday:'Fecha de cumpleaños',create:'Crear mi cuenta',visits:'visitas',gift:'¡Feliz cumpleaños! Tienes un beneficio especial'});
-Object.assign(T.en,{reg:'Sign up',lang:'Language',help:'Help',report:'Report',nowa:'WhatsApp not set up',name:'Full name',email:'Email',phone:'Phone',bday:'Birthday',create:'Create my account',visits:'visits',gift:'Happy birthday! You have a special perk'});
-Object.assign(T.zh,{reg:'注册',lang:'语言',help:'帮助',report:'举报',nowa:'未设置WhatsApp',name:'姓名',email:'邮箱',phone:'电话',bday:'生日',create:'创建账户',visits:'次到访',gift:'生日快乐!您有专属优惠'});
 const logo=n=>S.cfg.logo?`<img src="${esc(imgSrc(S.cfg.logo))}" style="width:${n}px;height:${n}px;border-radius:50%;object-fit:cover" alt="">`:`<div class="logo" style="width:${n}px;height:${n}px">🍲</div>`;
-const brand=()=>`<div onclick="openInfo()" style="display:flex;gap:12px;align-items:center;cursor:pointer">${logo(44)}<div><small style="margin:0">${wl()}</small><h1>${esc(S.cfg.name)}</h1></div></div>`;
+const brand=()=>`<div onclick="openInfo()" style="display:flex;gap:12px;align-items:center;cursor:pointer">${logo(44)}<div><small style="margin:0">${wl()}</small><h1>${esc(trName())}</h1></div></div>`;
 const isB=c=>{const d=new Date(),md=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return !!c.bday&&c.bday.slice(5)===md};
 const wal=(c,m)=>'https://wa.me/'+String(c.wa||'').replace(/[^0-9]/g,'')+'?text='+encodeURIComponent(m);
 
 function openInfo(){const c=S.cfg,L=(u,l)=>u&&String(u).startsWith('https://')?`<a class="soc" target="_blank" rel="noopener" href="${esc(u)}">${l}</a>`:'';
  const me=who();
- S.modal=`<div class="modal" onclick="if(event.target===this){S.modal=null;render()}"><div style="text-align:center"><div style="display:flex;justify-content:center">${logo(96)}</div><h2 style="font-family:Georgia,serif;color:var(--ac)">${esc(c.name)}</h2><small>${esc(c.tag)}</small>${me?`<p style="margin:8px 0">👤 <b>${esc(me.name)}</b> · ${+me.visits||0} ${t('visits')}<br><small style="color:var(--mut)">📞 ${esc(me.phone||'No registrado')} &nbsp;|&nbsp; 🎂 ${esc(me.bday||'No registrada')}</small>${isB(me)?`<br>🎂 ${t('gift')}`:''}</p>`:''}
- <div class="col">${S.user&&S.cur&&S.cur.mesa&&!S.cur.email?(S.guest?`<button onclick="guestOut()">👤 ${t('glogout')}</button>`:`<button class="pri" onclick="openGuest()">👤 ${t('glogin')}</button>`):''}${me?`<button class="pri" onclick="openEditProfile()">✏️ Editar mis datos</button>`:''}${S.user?`<button onclick="askLogout()">⏻ ${t('logout')}</button>`:`<button class="pri" onclick="S.modal=null;render()">${t('go')}</button><button onclick="openReg()">${t('reg')}</button>`}<div class="row"><span style="flex:1">💱 ${t('cur')}</span><select style="width:100px" onchange="S.curr=this.value;S.modal=null;render()">${['MXN','USD','EUR','JPY'].filter(c=>c==='MXN'||rate(c)).map(c=>`<option ${c===S.curr?'selected':''}>${c}</option>`).join('')}</select></div><button onclick="openLang()">🌐 ${t('lang')}</button><button onclick="openHelp()">❓ ${t('help')}</button><button onclick="rep()">⚠️ ${t('report')}</button></div>
+ S.modal=`<div class="modal" onclick="if(event.target===this){S.modal=null;render()}"><div style="text-align:center"><div style="display:flex;justify-content:center">${logo(96)}</div><h2 style="font-family:Georgia,serif;color:var(--ac)">${esc(trName())}</h2><small>${esc(trTag())}</small>${me?`<p style="margin:8px 0">👤 <b>${esc(me.name)}</b> · ${+me.visits||0} ${t('visits')}<br><small style="color:var(--mut)">📞 ${esc(me.phone||t('notReg'))} &nbsp;|&nbsp; 🎂 ${esc(me.bday||t('notRegF'))}</small>${isB(me)?`<br>🎂 ${t('gift')}`:''}</p>`:''}
+ <div class="col">${S.user&&S.cur&&S.cur.mesa&&!S.cur.email?(S.guest?`<button onclick="guestOut()">👤 ${t('glogout')}</button>`:`<button class="pri" onclick="openGuest()">👤 ${t('glogin')}</button>`):''}${me?`<button class="pri" onclick="openEditProfile()">✏️ ${t('editData')}</button>`:''}${S.user?`<button onclick="askLogout()">⏻ ${t('logout')}</button>`:`<button class="pri" onclick="S.modal=null;render()">${t('go')}</button><button onclick="openReg()">${t('reg')}</button>`}<div class="row"><span style="flex:1">💱 ${t('cur')}</span><select style="width:100px" onchange="S.curr=this.value;S.modal=null;render()">${['MXN','USD','EUR','JPY'].filter(c=>c==='MXN'||rate(c)).map(c=>`<option ${c===S.curr?'selected':''}>${c}</option>`).join('')}</select></div><button onclick="openLang()">🌐 ${t('lang')}</button><button onclick="openHelp()">❓ ${t('help')}</button><button onclick="rep()">⚠️ ${t('report')}</button></div>
  <div class="socs">${L(c.tt,'TikTok')}${L(c.ig,'Instagram')}${L(c.fb,'Facebook')}${c.wa?`<a class="soc" target="_blank" rel="noopener" href="${wal(c,c.wam||'Hola')}">WhatsApp</a>`:''}</div></div></div>`;render()}
-function openHelp(){S.modal=`<div class="modal" onclick="if(event.target===this){S.modal=null;render()}"><div><h2>❓ ${t('help')}</h2><p>${esc(S.cfg.help||'—')}</p><button onclick="S.modal=null;render()">${t('close')}</button></div></div>`;render()}
+function openHelp(){S.modal=`<div class="modal" onclick="if(event.target===this){S.modal=null;render()}"><div><h2>❓ ${t('help')}</h2><p>${esc(tr(S.cfg.help||'—'))}</p><button onclick="S.modal=null;render()">${t('close')}</button></div></div>`;render()}
 function rep(){if(!S.cfg.wa)return toast(t('nowa'));window.open(wal(S.cfg,'Reporte: '),'_blank')}
 function openReg(){S.modal=`<div class="modal" onclick="if(event.target===this){S.modal=null;render()}"><div><h2>${t('reg')}</h2><div class="row"><input id="rn" placeholder="${t('name')}"></div><div class="row"><input id="re" type="email" placeholder="${t('email')}"></div><div class="row"><input id="rp" type="tel" placeholder="${t('phone')}"></div><div class="row"><label style="flex:1;font-size:12px;color:var(--mut)">${t('bday')}<input id="rb" type="date"></label></div><div class="row"><input id="rw" type="password" placeholder="${t('pass')}"></div><p id="rerr" style="color:#ff8a80;min-height:18px;margin:4px 0"></p><button class="pri" onclick="doReg()">${t('create')}</button> <button onclick="S.modal=null;render()">${t('cancel')}</button></div></div>`;render()}
 async function doReg(){const v=i=>$('#'+i).value.trim(),e=v('re').toLowerCase(),ph=v('rp').replace(/ /g,'');if(!v('rn')||!e.includes('@')||!ph||!v('rb')||!$('#rw').value)return $('#rerr').textContent='Completa todos los campos';if(S.custs.some(c=>c.email===e||c.phone===ph))return $('#rerr').textContent='Ya existe una cuenta con ese correo o teléfono';const id='c'+Date.now();const d={name:v('rn'),email:e,phone:ph,bday:v('rb'),p:$('#rw').value,visits:0};await save('customers',id,d);S.user=e;S.cur={...d,id};S.role='cliente';S.modal=null;saveAuth();render();toast('✅')}
@@ -146,12 +212,12 @@ async function doReg(){const v=i=>$('#'+i).value.trim(),e=v('re').toLowerCase(),
 function openEditProfile(){
   const me=who();if(!me)return;
   S.modal=`<div class="modal" onclick="if(event.target===this){S.modal=null;render()}"><div>
-    <h2>👤 Mis datos de cliente</h2>
-    <p class="ds">Correo: <b>${esc(me.email||'—')}</b></p>
+    <h2>👤 ${t('myData')}</h2>
+    <p class="ds">${t('email')}: <b>${esc(me.email||'—')}</b></p>
     <div class="row"><input id="ep_n" value="${esc(me.name||'')}" placeholder="${t('name')}"></div>
     <div class="row"><input id="ep_p" type="tel" value="${esc(me.phone||'')}" placeholder="${t('phone')}"></div>
     <div class="row"><label style="flex:1;font-size:12px;color:var(--mut)">${t('bday')}<input id="ep_b" type="date" value="${esc(me.bday||'')}"></label></div>
-    <button class="pri" onclick="saveEditProfile()">Guardar datos</button>
+    <button class="pri" onclick="saveEditProfile()">${t('saveData')}</button>
     <button onclick="S.modal=null;render()">${t('cancel')}</button>
   </div></div>`;render();
 }
@@ -164,7 +230,7 @@ async function saveEditProfile(){
   const updated={...rest,name,phone,bday};
   await save('customers',id,updated);
   if(S.cur&&S.cur.id===id){S.cur={...updated,id};saveAuth();}
-  S.modal=null;render();toast('Datos actualizados ✅');
+  S.modal=null;render();toast(t('dataSaved'));
 }
 
 function custTag(o){const c=S.custs.find(x=>x.id===o.cust);return c?`<div class="ds">👤 ${esc(c.name)} · ${+c.visits||0} visitas ${isB(c)?'🎂 ¡Cumpleaños hoy!':''}</div>`:''}
@@ -172,23 +238,43 @@ function payAsk(id){S.modal=`<div class="modal" onclick="if(event.target===this)
 function cancelAsk(id){S.modal=`<div class="modal" onclick="if(event.target===this){S.modal=null;render()}"><div style="text-align:center"><h2>⚠️ ¿Cancelar este pedido?</h2><div class="col"><button class="pri" onclick="cancel('${id}')">Sí, cancelar</button><button onclick="S.modal=null;render()">No</button></div></div></div>`;render()}
 function cancel(id){const o=S.orders.find(x=>x.id===id);S.modal=null;save('orders',id,{...o,status:'cancelado',cancelAt:Date.now()})}
 function pay(id,m){const o=S.orders.find(x=>x.id===id);S.modal=null;save('orders',id,{...o,status:'pagado',pay:m,paidAt:Date.now()});const c=S.custs.find(x=>x.id===o.cust);if(c){const{id:_,...r}=c;save('customers',c.id,{...r,visits:(+c.visits||0)+1,seat:''})}}
-function saveCfg(lg){const v=i=>$('#'+i).value.trim();save('cfg','main',{...S.cfg,name:v('cn'),tag:v('ct'),tt:v('ctt'),ig:v('cig'),fb:v('cfb'),wa:v('cwa'),wam:v('cwm'),help:v('chp'),logo:lg??(S.cfg.logo||'')});toast('Guardado')}
+function saveCfg(lg){
+  const v=i=>($('#'+i)?.value||'').trim();
+  save('cfg','main',{
+    ...S.cfg,
+    name:v('cn'),
+    nameTr:{en:v('cn_en'),zh:v('cn_zh'),ja:v('cn_ja')},
+    tag:v('ct'),
+    tagTr:{en:v('ct_en'),zh:v('ct_zh'),ja:v('ct_ja')},
+    tt:v('ctt'),ig:v('cig'),fb:v('cfb'),wa:v('cwa'),wam:v('cwm'),help:v('chp'),
+    logo:lg??(S.cfg.logo||'')
+  });
+  toast('Guardado');
+}
 async function upLogo(inp){const f=inp.files[0];if(!f)return;try{saveCfg(await toData(await small(f,'image/png',256)))}catch(e){toast('No se pudo subir')}}
-Object.assign(T.es,{welcome:'Bienvenido a',half:'Media',full:'Porción',hot:'Caliente',cold:'Frío',cur:'Moneda'});
-Object.assign(T.en,{welcome:'Welcome to',half:'Half',full:'Portion',hot:'Hot',cold:'Cold',cur:'Currency'});
-Object.assign(T.zh,{welcome:'欢迎光临',half:'半份',full:'整份',hot:'热',cold:'冷',cur:'货币'});
-const LC={es:'MXN',en:'USD',zh:'JPY'};
+const LC={es:'MXN',en:'USD',zh:'CNY',ja:'JPY'};
 function rate(c){if(c==='MXN')return 1;const cf=S.cfg.cur||{};if(cf.mode==='auto'&&S.auto&&S.auto[c])return S.auto[c]*(1+(+cf.pct||0)/100);const m=+((cf.rates||{})[c]);return m?1/m:0}
 const CF={MXN:['$','es-MX',2],USD:['US$','en-US',2],EUR:['€','es-ES',2],JPY:['¥','ja-JP',0]};
-function money(v){let c=S.curr,r=rate(c);if(!r){c='MXN';r=1}const f=CF[c];let n;try{n=new Intl.NumberFormat(f[1],{minimumFractionDigits:f[2],maximumFractionDigits:f[2]}).format(v*r)}catch(e){n=(v*r).toFixed(f[2])}return f[0]+n}
+function money(v){let c=S.curr,r=rate(c);if(!r){c='MXN';r=1}const f=CF[c]||CF.MXN;let n;try{n=new Intl.NumberFormat(f[1],{minimumFractionDigits:f[2],maximumFractionDigits:f[2]}).format(v*r)}catch(e){n=(v*r).toFixed(f[2])}return f[0]+n}
 async function getAuto(){try{const r=await fetch('https://open.er-api.com/v6/latest/MXN');const j=await r.json();S.auto=j.rates;S.autoOk=!!j.rates}catch(e){S.autoOk=false}render()}
 const chips=m=>(m.size?`<span class="gb y">${t(m.size)}</span>`:'')+(m.temp?`<span class="gb b">${t(m.temp)}</span>`:'');
-const saveCats=a=>save('cfg','main',{...S.cfg,cats:a});
+const saveCats=(a,trMap)=>save('cfg','main',{...S.cfg,cats:a,catTr:trMap||S.cfg.catTr||{}});
 function addCat(){const n=$('#newcat').value.trim();if(!n)return;const a=cats();if(a.includes(n))return toast('Ya existe');saveCats([...a,n])}
-function renCat(i){const a=[...cats()],o=a[i],n=$('#cat_'+i).value.trim();if(!n||n===o)return;a[i]=n;saveCats(a);S.menu.filter(m=>m.cat===o).forEach(m=>{const{id,...r}=m;save('menu',id,{...r,cat:n})})}
-function delCat(i){const a=[...cats()],o=a[i];if(S.menu.some(m=>m.cat===o))return toast('Primero mueve o borra sus platillos');a.splice(i,1);saveCats(a)}
+function renCat(i){
+  const a=[...cats()],o=a[i],n=$('#cat_'+i).value.trim();
+  const trMap={...(S.cfg.catTr||{})};
+  const key=n||o;
+  trMap[key]={en:($('#cat_en_'+i)?.value||'').trim(),zh:($('#cat_zh_'+i)?.value||'').trim(),ja:($('#cat_ja_'+i)?.value||'').trim()};
+  if(n&&n!==o){
+    delete trMap[o];
+    a[i]=n;
+    S.menu.filter(m=>m.cat===o).forEach(m=>{const{id,...r}=m;save('menu',id,{...r,cat:n})});
+  }
+  saveCats(a,trMap);toast('Guardado');
+}
+function delCat(i){const a=[...cats()],o=a[i];if(S.menu.some(m=>m.cat===o))return toast('Primero mueve o borra sus platillos');a.splice(i,1);const trMap={...(S.cfg.catTr||{})};delete trMap[o];saveCats(a,trMap)}
 function saveCur(){const v=i=>+$('#'+i).value||0;save('cfg','main',{...S.cfg,cur:{mode:$('#cmode').value,pct:v('cpct'),rates:{USD:v('rUSD'),EUR:v('rEUR'),JPY:v('rJPY')}}});S.auto=null;S.triedAuto=0;toast('Guardado')}
-const wl=()=>{const w=who(),n=w&&w.name?esc(w.name.split(' ')[0]):'';return S.lang==='en'?(n?`Welcome ${n} to`:'Welcome to'):S.lang==='zh'?(n?`欢迎 ${n} 光临`:'欢迎光临'):(n?`Bienvenido ${n} a`:'Bienvenido a')};
+const wl=()=>{const w=who(),n=w&&w.name?esc(w.name.split(' ')[0]):'';return S.lang==='en'?(n?`Welcome ${n} to`:'Welcome to'):S.lang==='zh'?(n?`欢迎 ${n} 光临`:'欢迎光临'):S.lang==='ja'?(n?`ようこそ ${n} さん`:'ようこそ'):(n?`Bienvenido ${n} a`:'Bienvenido a')};
 const curMesa=()=>{const c=S.custs.find(x=>S.cur&&x.id===S.cur.id);return (c&&c.mesa)||(S.cur&&S.cur.mesa)||null};
 function setMesa(id){const c=S.custs.find(x=>x.id===id),{id:_,...r}=c;save('customers',id,{...r,mesa:$('#cm_'+id).value.trim()});toast('Guardado')}
 function flyIn(items){const cb=document.querySelector('header .pri'),p=$('#pot');if(!cb||!p)return;const a=cb.getBoundingClientRect(),b=p.getBoundingClientRect(),dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+24-(a.top+a.height/2);S.potOpen=true;p.classList.add('open');
@@ -199,9 +285,6 @@ function ventasTab(){const ts=o=>o.paidAt||o.cancelAt||o.t||0,dk=x=>{const d=new
  const hrs=[...new Set(L.map(o=>new Date(ts(o)).getHours()))].sort((x,y)=>y-x);if(S.vd&&S.vh)L=L.filter(o=>new Date(ts(o)).getHours()===+S.vh);
  const lab={pagado:'✅ Pagado',cancelado:'❌ Cancelado',pendiente:'🕐 Pendiente',en_cocina:'👨‍🍳 En cocina',en_camino:'🚶 En camino',entregado:'🍽️ Entregado'},pd=L.filter(o=>o.status==='pagado'),cn=L.filter(o=>o.status==='cancelado');
  return `<div class="card" style="text-align:left;margin-bottom:12px"><h3>Registro de movimientos</h3><div class="row"><input id="vd" type="date" value="${esc(S.vd||'')}" onchange="S.vh='';S.vd=this.value;render()" style="width:auto"><select onchange="S.vh=this.value;render()" ${S.vd?'':'disabled'}><option value="">Todas las horas</option>${hrs.map(h=>`<option value="${h}" ${S.vh===String(h)?'selected':''}>${hl(h)}</option>`).join('')}</select><button onclick="S.vd='';S.vh='';$('#vd').value='';render()">Ver todo</button></div><p>Pagadas: <b>${pd.length}</b> · Total: <b>$${pd.reduce((s,o)=>s+tot(o),0).toFixed(2)}</b> · Canceladas: <b>${cn.length}</b></p><p class="ds">No se pueden borrar: se eliminan solas a los 2 meses.</p></div><div class="lst">${L.map(o=>{const c=S.custs.find(x=>x.id===o.cust);return `<div class="card" style="text-align:left"><b>${new Date(ts(o)).toLocaleString('es-MX')}</b> <span class="tag">${lab[o.status]||esc(o.status)}</span><br>Mesa ${esc(o.table)}${c?' · 👤 '+esc(c.name):''}<br>${o.items.map(i=>esc(i.name)+' ×'+(+i.qty)).join(', ')}<br><b>$${tot(o).toFixed(2)}</b>${o.pay?(o.pay==='efectivo'?' · 💵 Efectivo':' · 💳 Tarjeta'):''}</div>`}).join('')||'<p>Sin movimientos</p>'}</div>`}
-Object.assign(T.es,{glogin:'Iniciar sesión de cliente',glogout:'Cerrar sesión de cliente'});
-Object.assign(T.en,{glogin:'Customer log in',glogout:'Customer log out'});
-Object.assign(T.zh,{glogin:'顶客登录',glogout:'顶客退出'});
 const who=()=>S.guest?(S.custs.find(c=>c.id===S.guest)||null):(S.cur&&S.cur.email?(S.custs.find(c=>c.id===S.cur.id)||S.cur):null);
 const seatsHtml=()=>{const L=S.custs.filter(c=>c.seat&&(c.seatAt||0)>Date.now()-6*36e5);return L.length?`<div class="card" style="text-align:left;margin-bottom:12px"><b>🪑 Clientes en mesa</b>${L.map(c=>`<div class="row"><span style="flex:1">👤 ${esc(c.name)} · Mesa ${esc(c.seat)} · ${+c.visits||0} visitas ${isB(c)?'🎂 ¡Cumpleaños hoy!':''}</span></div>`).join('')}</div>`:''};
 function openGuest(){S.modal=`<div class="modal" onclick="if(event.target===this){S.modal=null;render()}"><div><h2>👤 ${t('glogin')}</h2><div class="row"><input id="gu" placeholder="${t('email')} / ${t('phone')}" autocapitalize="none"></div><div class="row"><input id="gp" type="password" placeholder="${t('pass')}" onkeydown="if(event.key==='Enter')doGuest()"></div><p id="ge" style="color:#ff8a80;min-height:18px;margin:4px 0"></p><button class="pri" onclick="doGuest()">${t('go')}</button> <button onclick="openReg()">${t('reg')}</button> <button onclick="S.modal=null;render()">${t('cancel')}</button>${gBtn('guest')}</div></div>`;render()}
@@ -295,6 +378,7 @@ async function handleGoogleUser(u,mode='login'){
 }
 
 async function init(){
+ loadTrCache();
  loadAuth();
  try{
    firebase.initializeApp(FBCFG);
@@ -308,6 +392,13 @@ async function init(){
          handleGoogleUser(r.user,mode);
        }
      }).catch(()=>{});
+     firebase.auth().onAuthStateChanged(u=>{
+       if(u&&!S.user){
+         const mode=sessionStorage.getItem('g_mode')||'login';
+         sessionStorage.removeItem('g_mode');
+         handleGoogleUser(u,mode);
+       }
+     });
    }
    S.db.collection('cfg').doc('main').get().catch(e=>toast('Firebase: '+(e.code||e.message)+' (revisa las reglas)'))
  }catch(e){S.db=null}
@@ -327,9 +418,10 @@ function render(){const sv={},k=e=>e.id||((e.closest('[id]')?.id||'')+(e.dataset
 function render0(){
  if(!S.user)return login();
  const me=who();
- const visBadge=S.role==='cliente'?` <span class="tag">Visitas: ${me?+me.visits||0:0}</span>`:'';
+ const visBadge=S.role==='cliente'?` <span class="tag">${t('visitsLbl')}: ${me?+me.visits||0:0}</span>`:'';
+ const roleLabel=({cliente:t('roleClient'),meseros:t('roleWaiter'),cocina:t('roleKitchen'),admin:t('roleAdmin'),gerente:t('roleManager')})[S.role]||S.role;
  $('#app').innerHTML=`<header>${brand()}<div class="sp"></div>
- <span class="tag">${({cliente:'Cliente',meseros:'Mesero',cocina:'Cocina',admin:'Admin',gerente:'Gerente'})[S.role]}</span>${visBadge} ${S.role==='cliente'?`<button class="pri" onclick="openCart()">🛒 ${S.cart.reduce((a,c)=>a+c.qty,0)}</button>`:''}<button onclick="openLang()" title="Idioma / Language">🌐 ${S.lang.toUpperCase()}</button><button onclick="askLogout()" title="Salir">⏻</button></header>
+ <span class="tag">${roleLabel}</span>${visBadge} ${S.role==='cliente'?`<button class="pri" onclick="openCart()">🛒 ${S.cart.reduce((a,c)=>a+c.qty,0)}</button>`:''}<button onclick="openLang()" title="${t('lang')}">🌐 ${S.lang.toUpperCase()}</button><button onclick="askLogout()" title="${t('logout')}">⏻</button></header>
  <main>${S.role==='cliente'?cliente():S.role==='meseros'?meseros():S.role==='cocina'?cocina():admin()}</main>${S.modal||''}`}
 
 function cliente(){
@@ -338,33 +430,33 @@ function cliente(){
  const me=who();
  const infoCard=(me&&(!me.phone||!me.bday))?`<div class="card" style="text-align:left;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
    <div>
-     <b>👤 ${esc(me.name||'Cliente')}</b> <span class="tag">${+me.visits||0} ${t('visits')}</span> ${isB(me)?'🎂':''}
+     <b>👤 ${esc(me.name||t('roleClient'))}</b> <span class="tag">${+me.visits||0} ${t('visits')}</span> ${isB(me)?'🎂':''}
      <div class="ds" style="margin-top:4px">
-       📞 Teléfono: <b>${esc(me.phone||'No registrado')}</b> &nbsp;|&nbsp;
-       🎂 Cumpleaños: <b>${esc(me.bday||'No registrada')}</b>
+       📞 ${t('phoneLbl')}: <b>${esc(me.phone||t('notReg'))}</b> &nbsp;|&nbsp;
+       🎂 ${t('bdayLbl')}: <b>${esc(me.bday||t('notRegF'))}</b>
      </div>
    </div>
-   <button class="pri" onclick="openEditProfile()">✏️ Completar datos</button>
+   <button class="pri" onclick="openEditProfile()">✏️ ${t('completeData')}</button>
  </div>`:'';
 
- return `<div class="side">${cs.map(x=>`<button class="${x===c?'on':''}" onclick="S.cat='${esc(x)}';render()">${esc(x)}</button>`).join('')}
+ return `<div class="side">${cs.map(x=>`<button class="${x===c?'on':''}" onclick="S.cat='${esc(x)}';render()">${esc(trCat(x))}</button>`).join('')}
  <div class="pot ${boil?'boil':''} ${S.potOpen?'open':''}" id="pot"><svg viewBox="0 0 100 90"><g class="foam"><circle cx="30" cy="30" r="6" fill="#fff" stroke="#ccc"/><circle cx="50" cy="26" r="8" fill="#fff" stroke="#ccc"/><circle cx="70" cy="30" r="6" fill="#fff" stroke="#ccc"/></g>
  <path d="M12 42h76v22a22 22 0 0 1-22 22H34a22 22 0 0 1-22-22z" fill="#c2410c"/><rect x="4" y="46" width="12" height="6" rx="3" fill="#7c2d12"/><rect x="84" y="46" width="12" height="6" rx="3" fill="#7c2d12"/>
  <g class="lid"><path d="M14 42a36 22 0 0 1 72 0z" fill="#9a3412"/><circle cx="50" cy="18" r="5" fill="#431407"/></g></svg>
  <small>${o?(o.status==='en_camino'?t('way'):o.status==='en_cocina'?t('cook'):t('sent')):t('pot')}</small></div></div>
- <div class="content">${infoCard}<div class="grid">${S.menu.filter(m=>m.cat===c).map(m=>`<div class="card pc" onclick="openItem('${m.id}')"><div class="em">${pic(m)}</div><div class="bub"><span class="gb gn">${esc(m.name)}</span></div><div class="bub"><span class="gb">${money(m.price)}</span>${chips(m)}<span class="gb plus" onclick="event.stopPropagation();addCart('${m.id}')">+</span></div><div class="ds">${esc(m.desc||'')}</div></div>`).join('')}</div></div>`}
+ <div class="content">${infoCard}<div class="grid">${S.menu.filter(m=>m.cat===c).map(m=>`<div class="card pc" onclick="openItem('${m.id}')"><div class="em">${pic(m)}</div><div class="bub"><span class="gb gn">${esc(trItemName(m))}</span></div><div class="bub"><span class="gb">${money(m.price)}</span>${chips(m)}<span class="gb plus" onclick="event.stopPropagation();addCart('${m.id}')">+</span></div><div class="ds">${esc(trItemDesc(m)||'')}</div></div>`).join('')}</div></div>`}
 
 function openItem(id){const m=S.menu.find(x=>x.id===id);
- S.modal=`<div class="modal" onclick="if(event.target===this){S.modal=null;render()}"><div><div style="font-size:60px;text-align:center">${pic(m)}</div><h2>${esc(m.name)}</h2><p class="price">${money(m.price)} ${chips(m)}</p><b>${t('ing')}</b><ul style="padding-left:22px;margin:8px 0;line-height:1.8">${m.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
+ S.modal=`<div class="modal" onclick="if(event.target===this){S.modal=null;render()}"><div><div style="font-size:60px;text-align:center">${pic(m)}</div><h2>${esc(trItemName(m))}</h2><p class="price">${money(m.price)} ${chips(m)}</p><b>${t('ing')}</b><ul style="padding-left:22px;margin:8px 0;line-height:1.8">${m.ing.map(i=>`<li>${esc(trIng(i))}</li>`).join('')}</ul>
  <button class="pri" onclick="addCart('${m.id}')">${t('add')}</button> <button onclick="S.modal=null;render()">${t('close')}</button></div></div>`;render()}
 function addCart(id){const x=S.cart.find(c=>c.id===id);x?x.qty++:S.cart.push({id,qty:1});S.modal=null;render();toast(t('added'))}
 function openCart(){
- const rows=S.cart.map(c=>{const m=S.menu.find(x=>x.id===c.id);return m?`<div class="row"><span style="flex:1">${esc(m.name)} ×${c.qty}</span><b>${money(m.price*c.qty)}</b><button onclick="rm('${c.id}')">✕</button></div>`:''}).join('')||`<p>${t('empty')}</p>`;
+ const rows=S.cart.map(c=>{const m=S.menu.find(x=>x.id===c.id);return m?`<div class="row"><span style="flex:1">${esc(trItemName(m))} ×${c.qty}</span><b>${money(m.price*c.qty)}</b><button onclick="rm('${c.id}')">✕</button></div>`:''}).join('')||`<p>${t('empty')}</p>`;
  const tot=S.cart.reduce((a,c)=>a+(S.menu.find(x=>x.id===c.id)?.price||0)*c.qty,0);
  S.modal=`<div class="modal" onclick="if(event.target===this){S.modal=null;render()}"><div><h2>${t('your')}</h2>${rows}<div class="row"><span style="flex:1">${t('table')}</span><b>${esc(curMesa()||'—')}</b></div><h3>${t('total')} ${money(tot)}</h3>
  <button class="pri" ${S.cart.length?'':'disabled'} onclick="pedir()">${t('order')}</button> <button onclick="S.modal=null;render()">${t('close')}</button></div></div>`;render()}
 function rm(id){S.cart=S.cart.filter(c=>c.id!==id);openCart()}
-async function pedir(){if(!curMesa())return toast('Pide al mesero que te asigne una mesa');
+async function pedir(){if(!curMesa())return toast(t('needTable'));
  const items=S.cart.map(c=>{const m=S.menu.find(x=>x.id===c.id);return{name:m.name,emoji:m.emoji,qty:c.qty,price:m.price,ready:false}});
  const id='o'+Date.now();S.modal=null;render();
  flyIn(items);
@@ -385,43 +477,37 @@ function cocina(){
  ${o.items.map((i,k)=>`<div class="row"><span style="flex:1">${esc(i.emoji)} ${esc(i.name)} ×${+i.qty}</span>${i.ready?'<span class="ready">Listo ✔</span>':`<button class="ok" onclick="ready('${o.id}',${k})">Listo</button>`}</div>`).join('')}</div>`).join('')||'<p>Sin platos pendientes (el mesero los manda a cocina)</p>'}</div></div>`}
 function ready(id,k){const o=S.orders.find(x=>x.id===id);const items=o.items.map((i,j)=>j===k?{...i,ready:true}:i);save('orders',id,{...o,items})}
 
-function admin(){const G=S.role==='gerente',tabs=[['ventas','🧾 Ventas'],['rest','🏠 Restaurante'],['cats','🗂️ Categorías'],['menu','🍽️ Platillos'],['money','💱 Moneda'],['cli','👥 Clientes'],['staff','🧑‍🍳 Trabajadores']],a=S.atab||'rest',cl=cats(),cf=S.cfg.cur||{},rt=cf.rates||{};let b='';
- if(a==='rest')b=`<div class="card" style="text-align:left"><h3>Logo y nombre</h3><div class="row">${logo(56)}<input type="file" accept="image/*" onchange="upLogo(this)"></div><div class="row"><input id="cn" value="${esc(S.cfg.name)}" placeholder="Nombre"><input id="ct" value="${esc(S.cfg.tag)}" placeholder="Lema"></div><h3>Redes y contacto</h3><div class="row"><input id="ctt" value="${esc(S.cfg.tt||'')}" placeholder="TikTok https://..."><input id="cig" value="${esc(S.cfg.ig||'')}" placeholder="Instagram https://..."></div><div class="row"><input id="cfb" value="${esc(S.cfg.fb||'')}" placeholder="Facebook https://..."><input id="cwa" value="${esc(S.cfg.wa||'')}" placeholder="WhatsApp: número con lada"></div><div class="row"><input id="cwm" value="${esc(S.cfg.wam||'')}" placeholder="Mensaje inicial de WhatsApp"></div><h3>Ayuda</h3><div class="row"><input id="chp" value="${esc(S.cfg.help||'')}" placeholder="Texto de ayuda"></div><button class="pri" onclick="saveCfg()">Guardar</button></div>`;
- if(a==='cats')b=`<div class="card" style="text-align:left"><h3>Categorías del menú</h3><p class="ds">Aparecen en la barra izquierda del cliente.</p>${cl.map((c,i)=>`<div class="row"><input id="cat_${i}" value="${esc(c)}"><button class="ok" onclick="renCat(${i})">Guardar</button><button onclick="delCat(${i})">Borrar</button></div>`).join('')}<h3>Nueva categoría</h3><div class="row"><input id="newcat" placeholder="Ej. Platos fríos, Menú infantil"><button class="pri" onclick="addCat()">Agregar</button></div></div>`;
- if(a==='menu')b=`<div class="row"><button class="pri" onclick="newItem()">+ Nuevo platillo</button><select onchange="S.mf=this.value;render()"><option value="">🔎 Todas las categorías</option>${cl.map(c=>`<option ${S.mf===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div><div class="lst" style="margin-top:12px">${S.menu.filter(m=>!S.mf||m.cat===S.mf).map(m=>`<div class="card" id="m_${m.id}"><div class="em" style="font-size:40px;padding:6px">${pic(m)}</div><div class="row"><input type="file" accept="image/*" onchange="upImg('${m.id}',this)">${m.img?`<button onclick="saveItem('${m.id}','')">Quitar</button>`:''}</div><div class="row"><input style="width:60px" value="${esc(m.emoji)}" data-f="emoji"><input value="${esc(m.name)}" data-f="name"></div><div class="row"><select data-f="cat">${[...new Set([...cl,m.cat])].map(c=>`<option ${c===m.cat?'selected':''}>${esc(c)}</option>`).join('')}</select><input type="number" style="width:90px" value="${+m.price}" data-f="price"></div><div class="row"><select data-f="size">${[['','Tamaño: —'],['half','Media'],['full','Porción']].map(o=>`<option value="${o[0]}" ${o[0]===(m.size||'')?'selected':''}>${o[1]}</option>`).join('')}</select><select data-f="temp">${[['','Temp: —'],['hot','Caliente'],['cold','Frío']].map(o=>`<option value="${o[0]}" ${o[0]===(m.temp||'')?'selected':''}>${o[1]}</option>`).join('')}</select></div><input value="${esc(m.ing.join(', '))}" data-f="ing" placeholder="Ingredientes, separados por coma"><input value="${esc(m.desc||'')}" data-f="desc" placeholder="Descripción corta" style="margin-top:6px"><div class="row"><button class="ok" onclick="saveItem('${m.id}')">Guardar</button><button onclick="del('menu','${m.id}')">Borrar</button></div></div>`).join('')}</div>`;
- if(a==='money')b=`<div class="card" style="text-align:left"><h3>Moneda</h3><p class="ds">Los precios del menú se escriben en pesos (MXN). El cliente elige su moneda en la ventana del logo.</p><div class="row"><select id="cmode"><option value="manual" ${cf.mode!=='auto'?'selected':''}>Manual</option><option value="auto" ${cf.mode==='auto'?'selected':''}>Automático (internet) + %</option></select><input id="cpct" type="number" step="0.1" value="${+cf.pct||0}" placeholder="% extra"></div><p class="ds">${cf.mode==='auto'?(S.autoOk===false?'No se pudo obtener el tipo de cambio en línea; se usa el valor manual.':S.autoOk?'Tipo de cambio en línea activo.':'Consultando…'):''}</p><h3>Valor manual (cuántos pesos vale 1)</h3><div class="row"><span>1 USD =</span><input id="rUSD" type="number" step="0.01" value="${+rt.USD||''}"></div><div class="row"><span>1 EUR =</span><input id="rEUR" type="number" step="0.01" value="${+rt.EUR||''}"></div><div class="row"><span>1 JPY =</span><input id="rJPY" type="number" step="0.001" value="${+rt.JPY||''}"></div><button class="pri" onclick="saveCur()">Guardar</button></div>`;
+function admin(){const G=S.role==='gerente',tabs=[['ventas','🧾 Ventas'],['rest','🏠 Restaurante'],['cats','🗂️ Categorías'],['menu','🍽️ Platillos'],['money','💱 Moneda'],['cli','👥 Clientes'],['staff','🧑‍🍳 Trabajadores']],a=S.atab||'rest',cl=cats(),cf=S.cfg.cur||{},rt=cf.rates||{},ntr=S.cfg.nameTr||{},ttr=S.cfg.tagTr||{},ctr=S.cfg.catTr||{};let b='';
+ if(a==='rest')b=`<div class="card" style="text-align:left"><h3>Logo y nombre</h3><div class="row">${logo(56)}<input type="file" accept="image/*" onchange="upLogo(this)"></div><div class="row"><input id="cn" value="${esc(S.cfg.name)}" placeholder="Nombre (Español)"><input id="ct" value="${esc(S.cfg.tag)}" placeholder="Lema (Español)"></div><p class="ds">Traducciones opcionales del nombre y lema (si se dejan vacías se traducen solos):</p><div class="row"><input id="cn_en" value="${esc(ntr.en||'')}" placeholder="🇺🇸 Name (English)"><input id="ct_en" value="${esc(ttr.en||'')}" placeholder="🇺🇸 Tagline (English)"></div><div class="row"><input id="cn_zh" value="${esc(ntr.zh||'')}" placeholder="🇨🇳 餐厅名称 (中文)"><input id="ct_zh" value="${esc(ttr.zh||'')}" placeholder="🇨🇳 标语 (中文)"></div><div class="row"><input id="cn_ja" value="${esc(ntr.ja||'')}" placeholder="🇯🇵 店名 (日本語)"><input id="ct_ja" value="${esc(ttr.ja||'')}" placeholder="🇯🇵 キャッチコピー (日本語)"></div><h3>Redes y contacto</h3><div class="row"><input id="ctt" value="${esc(S.cfg.tt||'')}" placeholder="TikTok https://..."><input id="cig" value="${esc(S.cfg.ig||'')}" placeholder="Instagram https://..."></div><div class="row"><input id="cfb" value="${esc(S.cfg.fb||'')}" placeholder="Facebook https://..."><input id="cwa" value="${esc(S.cfg.wa||'')}" placeholder="WhatsApp: número con lada"></div><div class="row"><input id="cwm" value="${esc(S.cfg.wam||'')}" placeholder="Mensaje inicial de WhatsApp"></div><h3>Ayuda</h3><div class="row"><input id="chp" value="${esc(S.cfg.help||'')}" placeholder="Texto de ayuda"></div><button class="pri" onclick="saveCfg()">Guardar</button></div>`;
+ if(a==='cats')b=`<div class="card" style="text-align:left"><h3>Categorías del menú</h3><p class="ds">Aparecen en la barra izquierda del cliente. Puedes escribir su nombre en cada idioma o dejarlo en blanco para traducción automática.</p>${cl.map((c,i)=>{const m=ctr[c]||{};return `<div class="card" style="text-align:left;margin-bottom:8px"><div class="row"><input id="cat_${i}" value="${esc(c)}" placeholder="🇪🇸 Español"><button class="ok" onclick="renCat(${i})">Guardar</button><button onclick="delCat(${i})">Borrar</button></div><div class="row"><input id="cat_en_${i}" value="${esc(m.en||'')}" placeholder="🇺🇸 English"><input id="cat_zh_${i}" value="${esc(m.zh||'')}" placeholder="🇨🇳 中文"><input id="cat_ja_${i}" value="${esc(m.ja||'')}" placeholder="🇯🇵 日本語"></div></div>`}).join('')}<h3>Nueva categoría</h3><div class="row"><input id="newcat" placeholder="Ej. Platos fríos, Menú infantil"><button class="pri" onclick="addCat()">Agregar</button></div></div>`;
+ if(a==='menu')b=`<div class="row"><button class="pri" onclick="newItem()">+ Nuevo platillo</button><select onchange="S.mf=this.value;render()"><option value="">🔎 Todas las categorías</option>${cl.map(c=>`<option ${S.mf===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div><div class="lst" style="margin-top:12px">${S.menu.filter(m=>!S.mf||m.cat===S.mf).map(m=>{const nt=m.nameTr||{};return `<div class="card" id="m_${m.id}"><div class="em" style="font-size:40px;padding:6px">${pic(m)}</div><div class="row"><input type="file" accept="image/*" onchange="upImg('${m.id}',this)">${m.img?`<button onclick="saveItem('${m.id}','')">Quitar</button>`:''}</div><div class="row"><input style="width:60px" value="${esc(m.emoji)}" data-f="emoji"><input value="${esc(m.name)}" data-f="name" placeholder="🇪🇸 Nombre"></div><div class="row"><input value="${esc(nt.en||'')}" data-f="name_en" placeholder="🇺🇸 English"><input value="${esc(nt.zh||'')}" data-f="name_zh" placeholder="🇨🇳 中文"><input value="${esc(nt.ja||'')}" data-f="name_ja" placeholder="🇯🇵 日本語"></div><div class="row"><select data-f="cat">${[...new Set([...cl,m.cat])].map(c=>`<option ${c===m.cat?'selected':''}>${esc(c)}</option>`).join('')}</select><input type="number" style="width:90px" value="${+m.price}" data-f="price"></div><div class="row"><select data-f="size">${[['','Tamaño: —'],['half','Media'],['full','Porción']].map(o=>`<option value="${o[0]}" ${o[0]===(m.size||'')?'selected':''}>${o[1]}</option>`).join('')}</select><select data-f="temp">${[['','Temp: —'],['hot','Caliente'],['cold','Frío']].map(o=>`<option value="${o[0]}" ${o[0]===(m.temp||'')?'selected':''}>${o[1]}</option>`).join('')}</select></div><input value="${esc(m.ing.join(', '))}" data-f="ing" placeholder="Ingredientes, separados por coma"><input value="${esc(m.desc||'')}" data-f="desc" placeholder="Descripción corta" style="margin-top:6px"><div class="row"><button class="ok" onclick="saveItem('${m.id}')">Guardar</button><button onclick="del('menu','${m.id}')">Borrar</button></div></div>`}).join('')}</div>`;
+ if(a==='money')b=`<div class="card" style="text-align:left"><h3>Moneda</h3><p class="ds">Los precios del menú se escriben en pesos (MXN). El cliente elige su moneda en la ventana del logo.</p><div class="row"><select id="cmode"><option value="manual" ${cf.mode!=='auto'?'selected':''}>Manual</option><option value="auto" ${cf.mode==='auto'?'selected':''}>Automático (internet) + %</option></select><input id="cpct" type="number" step="0.1" value="${+cf.pct||0}" placeholder="% extra"></div><p class="ds">${cf.mode==='auto'?(S.autoOk===false?'No se pudo obtener el tipo de cambio en línea; se usa el valor manual.':S.autoOk?'Tipo de cambio en línea activo.':'Consultando…'):''}</p><h3>Valor manual (cuántos pesos vale 1)</h3><div class="row"><span>1 USD =</span><input id="rUSD" type="number" step="0.01" value="${+rt.USD||''}"></div><div class="row"><span>1 EUR =</span><input id="rEUR" type="number" step="0.01" value="${+rt.EUR||''}"></div><div class="row"><span>1 JPY (Yen) =</span><input id="rJPY" type="number" step="0.001" value="${+rt.JPY||''}"></div><button class="pri" onclick="saveCur()">Guardar</button></div>`;
  if(a==='cli')b=`<div class="card" style="text-align:left;margin-bottom:12px"><h3>Clientes registrados (${S.custs.length})</h3>${S.custs.map(c=>`<div class="row">${G?'':`<input id="cm_${c.id}" style="width:70px" value="${esc(c.mesa||'')}" placeholder="Mesa"><button class="ok" onclick="setMesa('${c.id}')">OK</button>`}<span style="flex:1">${esc(c.name)} · ${esc(c.email)} · ${esc(c.phone)} · 🎂 ${esc(c.bday)} · ${+c.visits||0} visitas</span><button onclick="del('customers','${c.id}')">Borrar</button></div>`).join('')}</div><div class="card" style="text-align:left"><h3>Cuentas de mesas</h3><div class="row"><input id="na_m" placeholder="Mesa (ej. 2)" style="width:110px"><input id="na_u" placeholder="Usuario (ej. mesa2)"><input id="na_p" placeholder="Contraseña"></div><button class="ok" onclick="addAcct()">Crear cuenta</button>${S.accts.map(x=>`<div class="row"><span style="flex:1">Mesa ${esc(x.mesa)} · ${esc(x.user)} · clave: ${esc(x.p)}</span><button onclick="del('accounts','${x.id}')">Borrar</button></div>`).join('')}</div>`;
  if(a==='staff'&&!G)b=`<div class="card" style="text-align:left;margin-bottom:12px"><h3>Trabajadores (${staffList().length})</h3><p class="ds">Cada persona entra con su usuario y contraseña. Los usuarios admin, gerente, mesero y cocina vienen de fábrica: cámbiales la contraseña.</p>${staffList().map(s=>`<div class="card" style="text-align:left;margin-bottom:8px"><div class="row"><input id="st_n_${s.id}" value="${esc(s.name||'')}" placeholder="Nombre"><span class="tag">${ROLES[s.r]||esc(s.r)}</span></div><div class="row"><input id="st_u_${s.id}" value="${esc(s.user)}" placeholder="Usuario" autocapitalize="none"><input id="st_p_${s.id}" value="${esc(s.p)}" placeholder="Contraseña"></div><div class="row">${s.def?'':`<select id="st_r_${s.id}">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${k===s.r?'selected':''}>${v}</option>`).join('')}</select>`}<button class="ok" onclick="saveStaff('${s.id}')">Guardar</button>${s.def?'':`<button onclick="delStaff('${s.id}')">Borrar</button>`}</div></div>`).join('')}</div><div class="card" style="text-align:left"><h3>Nuevo trabajador</h3><div class="row"><input id="ns_n" placeholder="Nombre"><select id="ns_r">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${k==='meseros'?'selected':''}>${v}</option>`).join('')}</select></div><div class="row"><input id="ns_u" placeholder="Usuario" autocapitalize="none"><input id="ns_p" placeholder="Contraseña"></div><button class="pri" onclick="addStaff()">Crear trabajador</button></div>`;
  if(a==='ventas')b=ventasTab();if(G)b=b.replace(new RegExp('<button onclick="del[^>]*(customers|accounts)[^>]*>Borrar</button>','g'),'');
  return `<div class="content"><h2>Administración</h2><div class="row" style="flex-wrap:wrap;margin-bottom:14px">${tabs.filter(x=>!G||(x[0]!=='rest'&&x[0]!=='staff')).map(x=>`<button class="${a===x[0]?'on':''}" onclick="S.atab='${x[0]}';saveAuth();render()">${x[1]}</button>`).join('')}</div>${G&&a==='rest'?'':b}</div>`}
 
-function saveItem(id,img){const g=f=>document.querySelector(`#m_${id} [data-f=${f}]`).value;
- save('menu',id,{emoji:g('emoji'),name:g('name'),cat:g('cat'),price:+g('price')||0,ing:g('ing').split(',').map(s=>s.trim()).filter(Boolean),desc:g('desc'),size:g('size'),temp:g('temp'),img:img??((S.menu.find(x=>x.id===id)||{}).img||'')});toast('Guardado')}
+function saveItem(id,img){const g=f=>(document.querySelector(`#m_${id} [data-f=${f}]`)?.value||'');
+ save('menu',id,{emoji:g('emoji'),name:g('name'),nameTr:{en:g('name_en').trim(),zh:g('name_zh').trim(),ja:g('name_ja').trim()},cat:g('cat'),price:+g('price')||0,ing:g('ing').split(',').map(s=>s.trim()).filter(Boolean),desc:g('desc'),size:g('size'),temp:g('temp'),img:img??((S.menu.find(x=>x.id===id)||{}).img||'')});toast('Guardado')}
 function newItem(){const id='m'+Date.now();save('menu',id,{emoji:'🍽️',name:'Nuevo platillo',cat:cats()[0]||'Platos',price:0,ing:[]})}
 const FBCFG={apiKey:"AIzaSyD4Ydha45FRuz7CIJsr0Og5HOcfuMUSe14",authDomain:"restauranrw-1.firebaseapp.com",projectId:"restauranrw-1",storageBucket:"restauranrw-1.firebasestorage.app",messagingSenderId:"797670362218",appId:"1:797670362218:web:b09a906fa6abf8b7c30e13"};
 const imgSrc=i=>String(i).startsWith('data:')?i:'/_blob/'+i;
 const toData=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});
-Object.assign(T.es,{google:'Continuar con Google'});Object.assign(T.en,{google:'Continue with Google'});Object.assign(T.zh,{google:'使用 Google 登录'});
 const gBtn=m=>S.db&&firebase.auth?`<button style="width:100%;margin-top:8px" onclick="gSignIn('${m}')">🔵 ${t('google')}</button>`:'';
 
 async function gSignIn(mode){
   const provider=new firebase.auth.GoogleAuthProvider();
-  const isMobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-  if(isMobile){
-    sessionStorage.setItem('g_mode',mode);
-    return firebase.auth().signInWithRedirect(provider);
-  }
   try{
     const r=await firebase.auth().signInWithPopup(provider);
     await handleGoogleUser(r.user,mode);
   }catch(e){
     const c=e.code||'';
-    if(c==='auth/popup-blocked'){
+    if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment'){
       sessionStorage.setItem('g_mode',mode);
       return firebase.auth().signInWithRedirect(provider);
     }
     if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')return;
-    toast(c==='auth/operation-not-supported-in-this-environment'?'Google solo funciona con la app publicada en un enlace https.':c==='auth/unauthorized-domain'?'Falta autorizar este dominio en Firebase (Authentication → Configuración → Dominios autorizados)':c==='auth/operation-not-allowed'?'Falta activar Google en Firebase (Authentication → Método de acceso)':'Google: '+(c||e.message));
+    toast(c==='auth/unauthorized-domain'?'Falta autorizar este dominio en Firebase (Authentication → Configuración → Dominios autorizados)':c==='auth/operation-not-allowed'?'Falta activar Google en Firebase (Authentication → Método de acceso)':'Google: '+(c||e.message));
   }
 }
 
