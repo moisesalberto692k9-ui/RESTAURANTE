@@ -1,5 +1,26 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8">
+<html lang="es"><head>
+ // Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyD4Ydha45FRuz7CIJsr0Og5HOcfuMUSe14",
+  authDomain: "restauranrw-1.firebaseapp.com",
+  projectId: "restauranrw-1",
+  storageBucket: "restauranrw-1.firebasestorage.app",
+  messagingSenderId: "797670362218",
+  appId: "1:797670362218:web:b09a906fa6abf8b7c30e13",
+  measurementId: "G-JFM8P4CKMY"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Restaurante</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
