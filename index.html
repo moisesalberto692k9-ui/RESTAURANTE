@@ -87,47 +87,82 @@ ja:{ing:'材料',add:'カートに追加',close:'閉じる',your:'ご注文',emp
 const t=k=>(T[S.lang]||T.es)[k]||(T.es[k]||k);
 const USERS={cliente:{p:'admin',r:'cliente'},mesero:{p:'admin',r:'meseros'},cocina:{p:'admin',r:'cocina'},gerente:{p:'admin',r:'gerente'},admin:{p:'admin',r:'admin'}};
 
-/* ---- Diccionario base + Traducción automática completa ---- */
+/* ---- Diccionario completo instantáneo + respaldo en línea ---- */
+const normKey=s=>String(s??'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
 const BUILTIN_TR={
   'mi restaurante':{en:'My Restaurant',zh:'我的餐厅',ja:'マイレストラン'},
+  'restaurante':{en:'Restaurant',zh:'餐厅',ja:'レストラン'},
   'sabor de casa':{en:'Homemade flavor',zh:'家的味道',ja:'家庭の味'},
-  'proteínas':{en:'Proteins',zh:'肉类主菜',ja:'メイン・お肉'},
+  'proteinas':{en:'Proteins',zh:'肉类主菜',ja:'メイン・お肉'},
   'infantil':{en:'Kids Menu',zh:'儿童餐',ja:'キッズメニュー'},
+  'menu infantil':{en:'Kids Menu',zh:'儿童餐',ja:'キッズメニュー'},
   'postres':{en:'Desserts',zh:'甜点',ja:'デザート'},
   'bebidas':{en:'Drinks',zh:'饮品',ja:'ドリンク'},
+  'ensaladas':{en:'Salads',zh:'沙拉',ja:'サラダ'},
   'platos':{en:'Dishes',zh:'菜品',ja:'料理'},
+  'platos fuertes':{en:'Main Courses',zh:'主菜',ja:'メイン料理'},
+  'platos frios':{en:'Cold Dishes',zh:'冷菜',ja:'冷製料理'},
   'entradas':{en:'Starters',zh:'前菜',ja:'前菜'},
   'sopas':{en:'Soups',zh:'汤类',ja:'スープ'},
-  'ensaladas':{en:'Salads',zh:'沙拉',ja:'サラダ'},
   'mariscos':{en:'Seafood',zh:'海鲜',ja:'シーフード'},
+  'carnes':{en:'Meats',zh:'肉类',ja:'お肉料理'},
+  'pastas':{en:'Pasta',zh:'意大利面',ja:'パスタ'},
+  'tacos':{en:'Tacos',zh:'墨西哥卷饼',ja:'タコス'},
+  'hamburguesas':{en:'Burgers',zh:'汉堡',ja:'ハンバーガー'},
+  'pizzas':{en:'Pizzas',zh:'披萨',ja:'ピザ'},
+  'desayunos':{en:'Breakfast',zh:'早餐',ja:'朝食'},
+  'especiales':{en:'Specials',zh:'特色菜',ja:'おすすめ'},
   'res a la parrilla':{en:'Grilled Beef',zh:'烤牛肉',ja:'グリルビーフ'},
+  'carne asada':{en:'Grilled Steak',zh:'烤牛排',ja:'グリルステーキ'},
   'pollo al horno':{en:'Baked Chicken',zh:'烤鸡',ja:'ローストチキン'},
+  'pollo a la parrilla':{en:'Grilled Chicken',zh:'烤鸡肉',ja:'グリルチキン'},
+  'pechuga a la plancha':{en:'Grilled Chicken Breast',zh:'香煎鸡胸肉',ja:'チキンブレストのグリル'},
   'camarones al ajo':{en:'Garlic Shrimp',zh:'蒜蓉虾',ja:'ガーリックシュリンプ'},
+  'camarones al mojo de ajo':{en:'Garlic Butter Shrimp',zh:'蒜香黄油虾',ja:'ガーリックバターシュリンプ'},
+  'camarones empanizados':{en:'Breaded Shrimp',zh:'炸虾',ja:'エビフライ'},
   'nuggets con papas':{en:'Nuggets with Fries',zh:'炸鸡块配薯条',ja:'チキンナゲット＆ポテト'},
   'mini pizza':{en:'Mini Pizza',zh:'迷你披萨',ja:'ミニピザ'},
-  'tiramisú':{en:'Tiramisu',zh:'提拉米苏',ja:'ティラミス'},
+  'tiramisu':{en:'Tiramisu',zh:'提拉米苏',ja:'ティラミス'},
+  'pastel de chocolate':{en:'Chocolate Cake',zh:'巧克力蛋糕',ja:'チョコレートケーキ'},
+  'flan':{en:'Flan',zh:'焦糖布丁',ja:'プリン'},
+  'helado':{en:'Ice Cream',zh:'冰淇淋',ja:'アイスクリーム'},
   'limonada':{en:'Lemonade',zh:'柠檬水',ja:'レモネード'},
+  'naranjada':{en:'Orangeade',zh:'橙汁饮',ja:'オレンジエード'},
+  'agua fresca':{en:'Fruit Water',zh:'鲜果汁水',ja:'フルーツウォーター'},
+  'refresco':{en:'Soda',zh:'汽水',ja:'ソフトドリンク'},
+  'cafe':{en:'Coffee',zh:'咖啡',ja:'コーヒー'},
+  'te':{en:'Tea',zh:'茶',ja:'お茶'},
+  'cerveza':{en:'Beer',zh:'啤酒',ja:'ビール'},
+  'ensalada cesar':{en:'Caesar Salad',zh:'凯撒沙拉',ja:'シーザーサラダ'},
+  'ensalada verde':{en:'Green Salad',zh:'田园沙拉',ja:'グリーンサラダ'},
+  'ensalada de pollo':{en:'Chicken Salad',zh:'鸡肉沙拉',ja:'チキンサラダ'},
   'res':{en:'Beef',zh:'牛肉',ja:'牛肉'},
   'sal':{en:'Salt',zh:'盐',ja:'塩'},
+  'pimienta':{en:'Pepper',zh:'胡椒',ja:'コショウ'},
   'ajo':{en:'Garlic',zh:'大蒜',ja:'ニンニク'},
   'mantequilla':{en:'Butter',zh:'黄油',ja:'バター'},
   'pollo':{en:'Chicken',zh:'鸡肉',ja:'鶏肉'},
-  'limón':{en:'Lemon',zh:'柠檬',ja:'レモン'},
+  'limon':{en:'Lemon',zh:'柠檬',ja:'レモン'},
   'hierbas':{en:'Herbs',zh:'香草',ja:'ハーブ'},
-  'camarón':{en:'Shrimp',zh:'虾',ja:'エビ'},
+  'camaron':{en:'Shrimp',zh:'虾',ja:'エビ'},
   'perejil':{en:'Parsley',zh:'欧芹',ja:'パセリ'},
   'pollo empanizado':{en:'Breaded chicken',zh:'裹粉炸鸡',ja:'衣付きチキン'},
   'papas':{en:'Fries',zh:'薯条',ja:'フライドポテト'},
+  'papas fritas':{en:'French fries',zh:'炸薯条',ja:'フライドポテト'},
   'masa':{en:'Dough',zh:'面团',ja:'生地'},
   'queso':{en:'Cheese',zh:'奶酪',ja:'チーズ'},
   'salsa':{en:'Sauce',zh:'酱汁',ja:'ソース'},
   'mascarpone':{en:'Mascarpone',zh:'马斯卡彭奶酪',ja:'マスカルポーネ'},
-  'café':{en:'Coffee',zh:'咖啡',ja:'コーヒー'},
   'bizcocho':{en:'Sponge cake',zh:'海绵蛋糕',ja:'スポンジケーキ'},
   'cacao':{en:'Cocoa',zh:'可可',ja:'ココア'},
   'huevo':{en:'Egg',zh:'鸡蛋',ja:'卵'},
   'agua':{en:'Water',zh:'水',ja:'水'},
-  'azúcar':{en:'Sugar',zh:'糖',ja:'砂糖'}
+  'azucar':{en:'Sugar',zh:'糖',ja:'砂糖'},
+  'lechuga':{en:'Lettuce',zh:'生菜',ja:'レタス'},
+  'tomate':{en:'Tomato',zh:'番茄',ja:'トマト'},
+  'cebolla':{en:'Onion',zh:'洋葱',ja:'玉ねぎ'},
+  'aguacate':{en:'Avocado',zh:'牛油果',ja:'アボカド'},
+  'arroz':{en:'Rice',zh:'米饭',ja:'ライス'}
 };
 function loadTrCache(){try{S.trCache=JSON.parse(localStorage.getItem('resto_tr_v1')||'{}')}catch(e){S.trCache={}}}
 function saveTrCache(){try{localStorage.setItem('resto_tr_v1',JSON.stringify(S.trCache))}catch(e){}}
@@ -136,18 +171,18 @@ function tr(txt,customMap){
   const raw=String(txt??'').trim();
   if(!raw||S.lang==='es')return raw;
   if(customMap&&customMap[S.lang]&&String(customMap[S.lang]).trim())return String(customMap[S.lang]).trim();
-  const low=raw.toLowerCase();
-  if(BUILTIN_TR[low]&&BUILTIN_TR[low][S.lang])return BUILTIN_TR[low][S.lang];
+  const nk=normKey(raw);
+  if(BUILTIN_TR[nk]&&BUILTIN_TR[nk][S.lang])return BUILTIN_TR[nk][S.lang];
   const ck=S.lang+'|'+raw;
   if(S.trCache[ck])return S.trCache[ck];
   if(!TR_PENDING[ck]){
     TR_PENDING[ck]=1;
     const tl=S.lang==='zh'?'zh-CN':S.lang;
-    fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=es&tl=${tl}&dt=t&q=${encodeURIComponent(raw)}`)
+    fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(raw)}&langpair=es|${tl}`)
       .then(r=>r.json())
       .then(j=>{
-        const res=(j&&j[0]||[]).map(x=>x[0]).join('').trim();
-        if(res&&res!==raw){S.trCache[ck]=res;saveTrCache();render();}
+        const res=j&&j.responseData&&j.responseData.translatedText?String(j.responseData.translatedText).trim():'';
+        if(res&&res.toLowerCase()!==raw.toLowerCase()){S.trCache[ck]=res;saveTrCache();render();}
       }).catch(()=>{});
   }
   return raw;
@@ -252,7 +287,7 @@ function saveCfg(lg){
   toast('Guardado');
 }
 async function upLogo(inp){const f=inp.files[0];if(!f)return;try{saveCfg(await toData(await small(f,'image/png',256)))}catch(e){toast('No se pudo subir')}}
-const LC={es:'MXN',en:'USD',zh:'CNY',ja:'JPY'};
+const LC={es:'MXN',en:'USD',zh:'MXN',ja:'JPY'};
 function rate(c){if(c==='MXN')return 1;const cf=S.cfg.cur||{};if(cf.mode==='auto'&&S.auto&&S.auto[c])return S.auto[c]*(1+(+cf.pct||0)/100);const m=+((cf.rates||{})[c]);return m?1/m:0}
 const CF={MXN:['$','es-MX',2],USD:['US$','en-US',2],EUR:['€','es-ES',2],JPY:['¥','ja-JP',0]};
 function money(v){let c=S.curr,r=rate(c);if(!r){c='MXN';r=1}const f=CF[c]||CF.MXN;let n;try{n=new Intl.NumberFormat(f[1],{minimumFractionDigits:f[2],maximumFractionDigits:f[2]}).format(v*r)}catch(e){n=(v*r).toFixed(f[2])}return f[0]+n}
@@ -468,7 +503,7 @@ function meseros(){
  return `<div class="content">${seatsHtml()}<h2>Mesas con pedidos</h2><div class="lst">${act.map(o=>`<div class="card"><b>Mesa ${esc(o.table)}</b> <span class="tag">${esc(o.status.replace('_',' '))}</span>${custTag(o)}
  ${o.items.map(i=>`<div>${esc(i.emoji)} ${esc(i.name)} ×${+i.qty} ${i.ready?'<span class="ready">✔ listo</span>':''}</div>`).join('')}
  <div class="row"><button onclick="cancelAsk('${o.id}')">Cancelar ✖</button>${o.status==='pendiente'?`<button class="pri" onclick="st('${o.id}','en_cocina')">Mandar a cocina</button>`:''}
- ${o.status==='entregado'?`<button class="pri" onclick="payAsk('${o.id}')">Pagado 💰</button>`:o.status==='en_camino'?`<button onclick="st('${o.id}','entregado')">Entregado</button>`:`<button class="ok" onclick="st('${o.id}','en_camino')">En camino 🚶</button>`}</div></div>`).join('')||'<p>Sin pedidos</p>'}</div></div>`}
+ ${o.status==='entregado'?`<button class="pri" onclick="payAsk('${o.id}')">Pagado 💰</button>`:o.status==='en_camino'?`<button class="st('${o.id}','entregado')">Entregado</button>`:`<button class="ok" onclick="st('${o.id}','en_camino')">En camino 🚶</button>`}</div></div>`).join('')||'<p>Sin pedidos</p>'}</div></div>`}
 function st(id,s){const o=S.orders.find(x=>x.id===id);save('orders',id,{...o,status:s})}
 
 function cocina(){
