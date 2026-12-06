@@ -326,8 +326,10 @@ function notify(){
 function render(){const sv={},k=e=>e.id||((e.closest('[id]')?.id||'')+(e.dataset.f||'')),ae=document.activeElement;document.querySelectorAll('#app input').forEach(e=>{const y=k(e);if(y)sv[y]=e.value});const fk=ae&&ae.tagName==='INPUT'?k(ae):null;render0();document.querySelectorAll('#app input').forEach(e=>{const y=k(e);if(e.type!=='file'&&(y&&y in sv&&e.type!=='number'||y&&y in sv&&e.dataset.f))e.value=sv[y];if(y&&y===fk)e.focus()})}
 function render0(){
  if(!S.user)return login();
+ const me=who();
+ const visBadge=S.role==='cliente'?` <span class="tag">Visitas: ${me?+me.visits||0:0}</span>`:'';
  $('#app').innerHTML=`<header>${brand()}<div class="sp"></div>
- <span class="tag">${({cliente:'Cliente',meseros:'Mesero',cocina:'Cocina',admin:'Admin',gerente:'Gerente'})[S.role]}</span> ${S.role==='cliente'?`<button class="pri" onclick="openCart()">🛒 ${S.cart.reduce((a,c)=>a+c.qty,0)}</button>`:''}<button onclick="openLang()" title="Idioma / Language">🌐 ${S.lang.toUpperCase()}</button><button onclick="askLogout()" title="Salir">⏻</button></header>
+ <span class="tag">${({cliente:'Cliente',meseros:'Mesero',cocina:'Cocina',admin:'Admin',gerente:'Gerente'})[S.role]}</span>${visBadge} ${S.role==='cliente'?`<button class="pri" onclick="openCart()">🛒 ${S.cart.reduce((a,c)=>a+c.qty,0)}</button>`:''}<button onclick="openLang()" title="Idioma / Language">🌐 ${S.lang.toUpperCase()}</button><button onclick="askLogout()" title="Salir">⏻</button></header>
  <main>${S.role==='cliente'?cliente():S.role==='meseros'?meseros():S.role==='cocina'?cocina():admin()}</main>${S.modal||''}`}
 
 function cliente(){
