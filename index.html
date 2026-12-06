@@ -1,26 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head>
- // Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyD4Ydha45FRuz7CIJsr0Og5HOcfuMUSe14",
-  authDomain: "restauranrw-1.firebaseapp.com",
-  projectId: "restauranrw-1",
-  storageBucket: "restauranrw-1.firebasestorage.app",
-  messagingSenderId: "797670362218",
-  appId: "1:797670362218:web:b09a906fa6abf8b7c30e13",
-  measurementId: "G-JFM8P4CKMY"
-};
-
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);<meta charset="utf-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Restaurante</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
@@ -111,7 +91,7 @@ function login(){$('#app').innerHTML=`<header>${brand()}<div class="sp"></div><b
 Object.assign(T.es,{sure:'¿Seguro que quieres salir?',warn:'Se cerrará tu sesión y tendrás que ingresar de nuevo.',cancel:'Cancelar',logout:'Cerrar sesión'});
 Object.assign(T.en,{sure:'Are you sure you want to log out?',warn:'You will need to log in again.',cancel:'Cancel',logout:'Log out'});
 Object.assign(T.zh,{sure:'确定要退出吗?',warn:'退出后需要重新登录。',cancel:'取消',logout:'退出登录'});
-function doLogin(){const u=$('#lu').value.trim().toLowerCase(),p=$('#lp').value,x=(u==='cliente'?USERS.cliente:null)||staffList().find(a=>a.user===u)||S.accts.find(a=>a.user===u)||S.custs.find(c=>c.email===u||c.phone===u);if(x&&x.p===p){S.user=u;S.cur=x;S.role=x.r||'cliente';S.atab=x.r==='gerente'?'cats':'rest';S.mesa=x.mesa||null;if(x.mesa)S.table=x.mesa;render()}else $('#le').textContent=t('bad')}
+function doLogin(){const u=$('#lu').value.trim().toLowerCase(),p=$('#lp').value,x=(u==='cliente'?USERS.cliente:null)\vert{}\vert{}staffList().find(a=>a.user===u)\vert{}\vert{}S.accts.find(a=>a.user===u)\vert{}\vert{}S.custs.find(c=>c.email===u\vert{}\vert{}c.phone===u);if(x&&x.p===p){S.user=u;S.cur=x;S.role=x.r\vert{}\vert{}'cliente';S.atab=x.r==='gerente'?'cats':'rest';S.mesa=x.mesa\vert{}\vert{}null;if(x.mesa)S.table=x.mesa;render()}else $('#le').textContent=t('bad')}
 Object.assign(T.es,{reg:'Crear cuenta',lang:'Idioma',help:'Ayuda',report:'Reportar',nowa:'No hay WhatsApp configurado',name:'Nombre completo',email:'Correo',phone:'Teléfono',bday:'Fecha de cumpleaños',create:'Crear mi cuenta',visits:'visitas',gift:'¡Feliz cumpleaños! Tienes un beneficio especial'});
 Object.assign(T.en,{reg:'Sign up',lang:'Language',help:'Help',report:'Report',nowa:'WhatsApp not set up',name:'Full name',email:'Email',phone:'Phone',bday:'Birthday',create:'Create my account',visits:'visits',gift:'Happy birthday! You have a special perk'});
 Object.assign(T.zh,{reg:'注册',lang:'语言',help:'帮助',report:'举报',nowa:'未设置WhatsApp',name:'姓名',email:'邮箱',phone:'电话',bday:'生日',create:'创建账户',visits:'次到访',gift:'生日快乐!您有专属优惠'});
@@ -121,7 +101,7 @@ const isB=c=>{const d=new Date(),md=String(d.getMonth()+1).padStart(2,'0')+'-'+S
 const wal=(c,m)=>'https://wa.me/'+String(c.wa||'').replace(/[^0-9]/g,'')+'?text='+encodeURIComponent(m);
 function openInfo(){const c=S.cfg,L=(u,l)=>u&&String(u).startsWith('https://')?`<a class="soc" target="_blank" rel="noopener" href="${esc(u)}">${l}</a>`:'';
  const me=who();
- S.modal=`<div class="modal" onclick="if(event.target===this){S.modal=null;render()}"><div style="text-align:center"><div style="display:flex;justify-content:center">${logo(96)}</div><h2 style="font-family:Georgia,serif;color:var(--ac)">${esc(c.name)}</h2><small>${esc(c.tag)}</small>${me?`<p>👤 ${esc(me.name)} · ${+me.visits||0} ${t('visits')}${isB(me)?`<br>🎂 ${t('gift')}`:''}</p>`:''}
+ S.modal=`<div class="modal" onclick="if(event.target===this){S.modal=null;render()}"><div style="text-align:center"><div style="display:flex;justify-content:center">${logo(96)}</div><h2 style="font-family:Georgia,serif;color:var(--ac)">${esc(c.name)}</h2><small>${esc(c.tag)}</small>${me?`<p>👤 ${esc(me.name)} ·${+me.visits||0} ${t('visits')}${isB(me)?`<br>🎂 ${t('gift')}`:''}</p>`:''}
  <div class="col">${S.user&&S.cur&&S.cur.mesa&&!S.cur.email?(S.guest?`<button onclick="guestOut()">👤 ${t('glogout')}</button>`:`<button class="pri" onclick="openGuest()">👤 ${t('glogin')}</button>`):''}${S.user?`<button onclick="askLogout()">⏻ ${t('logout')}</button>`:`<button class="pri" onclick="S.modal=null;render()">${t('go')}</button><button onclick="openReg()">${t('reg')}</button>`}<div class="row"><span style="flex:1">💱 ${t('cur')}</span><select style="width:100px" onchange="S.curr=this.value;S.modal=null;render()">${['MXN','USD','EUR','JPY'].filter(c=>c==='MXN'||rate(c)).map(c=>`<option ${c===S.curr?'selected':''}>${c}</option>`).join('')}</select></div><button onclick="openLang()">🌐 ${t('lang')}</button><button onclick="openHelp()">❓ ${t('help')}</button><button onclick="rep()">⚠️ ${t('report')}</button></div>
  <div class="socs">${L(c.tt,'TikTok')}${L(c.ig,'Instagram')}${L(c.fb,'Facebook')}${c.wa?`<a class="soc" target="_blank" rel="noopener" href="${wal(c,c.wam||'Hola')}">WhatsApp</a>`:''}</div></div></div>`;render()}
 function openHelp(){S.modal=`<div class="modal" onclick="if(event.target===this){S.modal=null;render()}"><div><h2>❓ ${t('help')}</h2><p>${esc(S.cfg.help||'—')}</p><button onclick="S.modal=null;render()">${t('close')}</button></div></div>`;render()}
@@ -147,163 +127,4 @@ const chips=m=>(m.size?`<span class="gb y">${t(m.size)}</span>`:'')+(m.temp?`<sp
 const saveCats=a=>save('cfg','main',{...S.cfg,cats:a});
 function addCat(){const n=$('#newcat').value.trim();if(!n)return;const a=cats();if(a.includes(n))return toast('Ya existe');saveCats([...a,n])}
 function renCat(i){const a=[...cats()],o=a[i],n=$('#cat_'+i).value.trim();if(!n||n===o)return;a[i]=n;saveCats(a);S.menu.filter(m=>m.cat===o).forEach(m=>{const{id,...r}=m;save('menu',id,{...r,cat:n})})}
-function delCat(i){const a=[...cats()],o=a[i];if(S.menu.some(m=>m.cat===o))return toast('Primero mueve o borra sus platillos');a.splice(i,1);saveCats(a)}
-function saveCur(){const v=i=>+$('#'+i).value||0;save('cfg','main',{...S.cfg,cur:{mode:$('#cmode').value,pct:v('cpct'),rates:{USD:v('rUSD'),EUR:v('rEUR'),JPY:v('rJPY')}}});S.auto=null;S.triedAuto=0;toast('Guardado')}
-const wl=()=>{const w=who(),n=w&&w.name?esc(w.name.split(' ')[0]):'';return S.lang==='en'?(n?`Welcome ${n} to`:'Welcome to'):S.lang==='zh'?(n?`欢迎 ${n} 光临`:'欢迎光临'):(n?`Bienvenido ${n} a`:'Bienvenido a')};
-const curMesa=()=>{const c=S.custs.find(x=>S.cur&&x.id===S.cur.id);return (c&&c.mesa)||(S.cur&&S.cur.mesa)||null};
-function setMesa(id){const c=S.custs.find(x=>x.id===id),{id:_,...r}=c;save('customers',id,{...r,mesa:$('#cm_'+id).value.trim()});toast('Guardado')}
-function flyIn(items){const cb=document.querySelector('header .pri'),p=$('#pot');if(!cb||!p)return;const a=cb.getBoundingClientRect(),b=p.getBoundingClientRect(),dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+24-(a.top+a.height/2);S.potOpen=true;p.classList.add('open');
- items.forEach((it,k)=>setTimeout(()=>{const e=document.createElement('span');e.textContent=it.emoji;e.style.cssText=`position:fixed;left:${a.left+a.width/2-14}px;top:${a.top}px;font-size:28px;z-index:40;pointer-events:none`;document.body.append(e);e.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx/2}px,-90px) scale(1.3)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.7)`}],{duration:900,easing:'ease-in-out'}).onfinish=()=>{e.remove();const h=document.createElement('span');h.textContent=it.emoji;h.style.cssText=`position:fixed;left:${b.left+b.width/2-12}px;top:${b.top+30}px;font-size:24px;z-index:40;pointer-events:none`;document.body.append(h);h.animate([{transform:'translateY(0)'},{transform:'translateY(-42px)',offset:.4},{transform:'translateY(6px)',opacity:0}],{duration:700}).onfinish=()=>h.remove()}},k*450));
- setTimeout(()=>{S.potOpen=false;const q=$('#pot');q&&q.classList.remove('open');render()},items.length*450+1600)}
-function ventasTab(){const ts=o=>o.paidAt||o.cancelAt||o.t||0,dk=x=>{const d=new Date(x);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},hl=h=>(h%12||12)+(h<12?' am':' pm'),tot=o=>o.items.reduce((s,i)=>s+i.price*i.qty,0);
- let L=[...S.orders].sort((x,y)=>ts(y)-ts(x));if(S.vd)L=L.filter(o=>dk(ts(o))===S.vd);
- const hrs=[...new Set(L.map(o=>new Date(ts(o)).getHours()))].sort((x,y)=>y-x);if(S.vd&&S.vh)L=L.filter(o=>new Date(ts(o)).getHours()===+S.vh);
- const lab={pagado:'✅ Pagado',cancelado:'❌ Cancelado',pendiente:'🕐 Pendiente',en_cocina:'👨‍🍳 En cocina',en_camino:'🚶 En camino',entregado:'🍽️ Entregado'},pd=L.filter(o=>o.status==='pagado'),cn=L.filter(o=>o.status==='cancelado');
- return `<div class="card" style="text-align:left;margin-bottom:12px"><h3>Registro de movimientos</h3><div class="row"><input id="vd" type="date" value="${esc(S.vd||'')}" onchange="S.vh='';S.vd=this.value;render()" style="width:auto"><select onchange="S.vh=this.value;render()" ${S.vd?'':'disabled'}><option value="">Todas las horas</option>${hrs.map(h=>`<option value="${h}" ${S.vh===String(h)?'selected':''}>${hl(h)}</option>`).join('')}</select><button onclick="S.vd='';S.vh='';$('#vd').value='';render()">Ver todo</button></div><p>Pagadas: <b>${pd.length}</b> · Total: <b>$${pd.reduce((s,o)=>s+tot(o),0).toFixed(2)}</b> · Canceladas: <b>${cn.length}</b></p><p class="ds">No se pueden borrar: se eliminan solas a los 2 meses.</p></div><div class="lst">${L.map(o=>{const c=S.custs.find(x=>x.id===o.cust);return `<div class="card" style="text-align:left"><b>${new Date(ts(o)).toLocaleString('es-MX')}</b> <span class="tag">${lab[o.status]||esc(o.status)}</span><br>Mesa ${esc(o.table)}${c?' · 👤 '+esc(c.name):''}<br>${o.items.map(i=>esc(i.name)+' ×'+(+i.qty)).join(', ')}<br><b>$${tot(o).toFixed(2)}</b>${o.pay?(o.pay==='efectivo'?' · 💵 Efectivo':' · 💳 Tarjeta'):''}</div>`}).join('')||'<p>Sin movimientos</p>'}</div>`}
-Object.assign(T.es,{glogin:'Iniciar sesión de cliente',glogout:'Cerrar sesión de cliente'});
-Object.assign(T.en,{glogin:'Customer log in',glogout:'Customer log out'});
-Object.assign(T.zh,{glogin:'顶客登录',glogout:'顶客退出'});
-const who=()=>S.guest?(S.custs.find(c=>c.id===S.guest)||null):(S.cur&&S.cur.email?S.cur:null);
-const seatsHtml=()=>{const L=S.custs.filter(c=>c.seat&&(c.seatAt||0)>Date.now()-6*36e5);return L.length?`<div class="card" style="text-align:left;margin-bottom:12px"><b>🪑 Clientes en mesa</b>${L.map(c=>`<div class="row"><span style="flex:1">👤 ${esc(c.name)} · Mesa ${esc(c.seat)} · ${+c.visits||0} visitas ${isB(c)?'🎂 ¡Cumpleaños hoy!':''}</span></div>`).join('')}</div>`:''};
-function openGuest(){S.modal=`<div class="modal" onclick="if(event.target===this){S.modal=null;render()}"><div><h2>👤 ${t('glogin')}</h2><div class="row"><input id="gu" placeholder="${t('email')} / ${t('phone')}" autocapitalize="none"></div><div class="row"><input id="gp" type="password" placeholder="${t('pass')}" onkeydown="if(event.key==='Enter')doGuest()"></div><p id="ge" style="color:#ff8a80;min-height:18px;margin:4px 0"></p><button class="pri" onclick="doGuest()">${t('go')}</button> <button onclick="openReg()">${t('reg')}</button> <button onclick="S.modal=null;render()">${t('cancel')}</button>${gBtn('guest')}</div></div>`;render()}
-function doGuest(){const u=$('#gu').value.trim().toLowerCase().replace(/ /g,''),x=S.custs.find(c=>c.email===u||c.phone===u);if(x&&x.p===$('#gp').value){S.guest=x.id;S.modal=null;const{id:_,...r}=x;save('customers',x.id,{...r,seat:S.cur.mesa,seatAt:Date.now()});render()}else $('#ge').textContent=t('bad')}
-function guestOut(){const w=who();if(w&&w.google){const{id:_,...r}=w;save('customers',w.id,{...r,seat:''});S.guest=null;render();return}S.pwFor=w;askPw()}
-function askLogout(){S.pwFor=null;S.modal=`<div class="modal"><div><h2>⚠️ ${t('sure')}</h2><p>${t('warn')}</p><button onclick="S.modal=null;render()">${t('cancel')}</button> <button class="pri" onclick="askPw()">${t('logout')}</button></div></div>`;render()}
-function askPw(){S.modal=`<div class="modal"><div><h2>🔒 ${t('pass')}</h2><div class="row"><input id="lo" type="password" onkeydown="if(event.key==='Enter')chkPw()"></div><p id="le2" style="color:#ff8a80;min-height:20px;margin:4px 0"></p><button onclick="S.modal=null;render()">${t('cancel')}</button> <button class="pri" onclick="chkPw()">${t('logout')}</button></div></div>`;render();setTimeout(()=>$('#lo')&&$('#lo').focus(),50)}
-function chkPw(){const x=S.pwFor||S.cur;if(x&&$('#lo').value===x.p){if(S.pwFor){const w=S.pwFor,{id:_,...r}=w;save('customers',w.id,{...r,seat:''});S.pwFor=null;S.guest=null;S.modal=null;render()}else logout()}else $('#le2').textContent=t('bad')}
-async function addAcct(){const m=$('#na_m').value.trim(),u=($('#na_u').value.trim()||('mesa'+m)).toLowerCase(),p=$('#na_p').value;if(!m||!p)return toast('Falta mesa o contraseña');if(USERS[u]||S.accts.some(a=>a.user===u))return toast('Ese usuario ya existe');if(await save('accounts','a'+Date.now(),{user:u,p,mesa:m})){['na_m','na_u','na_p'].forEach(i=>{const e=$('#'+i);if(e)e.value=''});toast('Cuenta creada')}}
-const ROLES={admin:'Administración',gerente:'Gerente',meseros:'Mesero',cocina:'Cocina'};
-function staffList(){const d=Object.entries(USERS).filter(([k])=>k!=='cliente'&&!S.staff.some(s=>s.def===k)).map(([k,v])=>({id:'def_'+k,def:k,user:k,p:v.p,r:v.r,name:''}));return [...d,...S.staff]}
-const userTaken=(u,id)=>u==='cliente'||staffList().some(x=>x.id!==id&&x.user===u)||S.accts.some(a=>a.user===u);
-const nAdm=()=>staffList().filter(x=>x.r==='admin').length;
-async function saveStaff(id){const s=staffList().find(x=>x.id===id);if(!s)return;const u=$('#st_u_'+id).value.trim().toLowerCase().replace(/ /g,''),p=$('#st_p_'+id).value,n=$('#st_n_'+id).value.trim(),r=s.def?s.r:$('#st_r_'+id).value;
- if(!u||!p)return toast('Falta usuario o contraseña');if(userTaken(u,id))return toast('Ese usuario ya existe');
- if(s.r==='admin'&&r!=='admin'&&nAdm()<2)return toast('Debe quedar al menos un administrador');
- if(await save('staff',id,{user:u,p,r,name:n,def:s.def||''})){if(S.cur&&S.user===s.user){S.user=u;S.cur={...S.cur,user:u,p}}toast('Guardado')}}
-async function addStaff(){const n=$('#ns_n').value.trim(),u=$('#ns_u').value.trim().toLowerCase().replace(/ /g,''),p=$('#ns_p').value,r=$('#ns_r').value;
- if(!u||!p)return toast('Falta usuario o contraseña');if(userTaken(u,''))return toast('Ese usuario ya existe');
- if(await save('staff','s'+Date.now(),{user:u,p,r,name:n,def:''})){['ns_n','ns_u','ns_p'].forEach(i=>{const e=$('#'+i);if(e)e.value=''});toast('Trabajador creado')}}
-function delStaff(id){const s=staffList().find(x=>x.id===id);if(!s||s.def)return;if(s.r==='admin'&&nAdm()<2)return toast('Debe quedar al menos un administrador');if(S.user===s.user)return toast('No puedes borrar tu propia cuenta');del('staff',id)}
-
-function logout(){S.user=null;S.cur=null;S.mesa=null;S.guest=null;S.cart=[];S.modal=null;render()}
-function openLang(){S.modal=`<div class="modal" onclick="if(event.target===this){S.modal=null;render()}"><div><h2>🌐</h2>${Object.keys(LN).map(k=>`<div class="row"><button class="${S.lang===k?'on':''}" style="width:100%" onclick="S.lang='${k}';S.curr=LC['${k}']||'MXN';S.modal=null;render()">${LN[k]}</button></div>`).join('')}</div></div>`;render()}
-const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pic=m=>m.img?`<img class="pi" src="${esc(imgSrc(m.img))}" alt="">`:esc(m.emoji);
-async function small(f,ty='image/jpeg',mx=640){const b=await createImageBitmap(f),s=Math.min(1,mx/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,ty,.85))}
-async function upImg(id,inp){const f=inp.files[0];if(!f)return;try{toast('Subiendo…');saveItem(id,await toData(await small(f)))}catch(e){toast('No se pudo subir la imagen')}}
-const cats=()=>S.cfg.cats&&S.cfg.cats.length?S.cfg.cats:[...new Set(S.menu.map(m=>m.cat))];
-const mine=()=>S.orders.find(o=>o.id===S.mine);
-function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),3500)}
-
-async function save(col,id,data){if(S.role==='gerente'&&(col==='accounts'||col==='customers'||col==='staff'))return toast('Sin permiso');
- if(S.db){try{if(col==='menu'&&!S.dbMenu){S.dbMenu=true;for(const m of S.menu){const{id:i,...r}=m;if(i!==id)await S.db.collection('menu').doc(i).set(r)}}await S.db.collection(col).doc(id).set(JSON.parse(JSON.stringify(data)));return true}catch(e){toast('No se pudo guardar en Firebase: '+(e.code||e.message));if(col==='accounts'||col==='staff')return false}}
- const arr=col==='orders'?S.orders:col==='accounts'?S.accts:col==='customers'?S.custs:col==='staff'?S.staff:S.menu;const i=arr.findIndex(x=>x.id===id);const d={...data,id};
- if(col==='cfg')S.cfg=data;else if(i<0)arr.push(d);else arr[i]=d;persist();render();return true}
-async function del(col,id){if(S.role==='gerente'&&(col==='accounts'||col==='customers'||col==='staff'))return toast('Sin permiso');
- if(S.db){try{await S.db.collection(col).doc(id).delete()}catch(e){toast('Sin permiso')}return}
- if(col==='accounts')S.accts=S.accts.filter(x=>x.id!==id);else if(col==='staff')S.staff=S.staff.filter(x=>x.id!==id);else if(col==='customers')S.custs=S.custs.filter(x=>x.id!==id);else S.menu=S.menu.filter(x=>x.id!==id);persist();render()}
-
-async function init(){
- try{firebase.initializeApp(FBCFG);S.db=firebase.firestore();S.db.collection('cfg').doc('main').get().catch(e=>toast('Firebase: '+(e.code||e.message)+' (revisa las reglas)'))}catch(e){S.db=null}
- if(!S.db)loadLocal();
- if(S.db){S.local=false;
-  S.db.collection('menu').onSnapshot(s=>{if(!s.empty){S.dbMenu=true;S.menu=s.docs.map(d=>({...d.data(),id:d.id}))}render()});
-  S.db.collection('orders').onSnapshot(s=>{S.orders=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.t-b.t);notify();if(['admin','gerente'].includes(S.role)){const lim=Date.now()-60*864e5;S.orders.filter(o=>['pagado','cancelado'].includes(o.status)&&(o.paidAt||o.cancelAt||o.t)<lim).forEach(o=>S.db.collection('orders').doc(o.id).delete().catch(()=>{}))}render()});
-  S.db.collection('cfg').doc('main').onSnapshot(d=>{if(d.exists)S.cfg=d.data();if(S.cfg.cur&&S.cfg.cur.mode==='auto'&&!S.triedAuto){S.triedAuto=1;getAuto()}render()});
-  S.db.collection('accounts').onSnapshot(s=>{S.accts=s.docs.map(d=>({...d.data(),id:d.id}));render()});
-  S.db.collection('staff').onSnapshot(s=>{S.staff=s.docs.map(d=>({...d.data(),id:d.id}));render()});
-  S.db.collection('customers').onSnapshot(s=>{S.custs=s.docs.map(d=>({...d.data(),id:d.id}));render()});}
- render()}
-function notify(){ // meseros: aviso de platos listos
- S.orders.forEach(o=>o.items.forEach((it,i)=>{const k=o.id+i;if(it.ready&&!S.seen[k]){S.seen[k]=1;if(S.role==='meseros')toast(`✅ ${it.name} (Mesa ${o.table}) está listo`)}}))}
-
-function render(){const sv={},k=e=>e.id||((e.closest('[id]')?.id||'')+(e.dataset.f||'')),ae=document.activeElement;document.querySelectorAll('#app input').forEach(e=>{const y=k(e);if(y)sv[y]=e.value});const fk=ae&&ae.tagName==='INPUT'?k(ae):null;render0();document.querySelectorAll('#app input').forEach(e=>{const y=k(e);if(e.type!=='file'&&(y&&y in sv&&e.type!=='number'||y&&y in sv&&e.dataset.f))e.value=sv[y];if(y&&y===fk)e.focus()})}
-function render0(){
- if(!S.user)return login();
- const roles=[['cliente','🍽️ Cliente'],['meseros','🛎️ Meseros'],['cocina','👨‍🍳 Cocina'],['admin','⚙️ Admin']];
- $('#app').innerHTML=`<header>${brand()}<div class="sp"></div>
- <span class="tag">${({cliente:'Cliente',meseros:'Mesero',cocina:'Cocina',admin:'Admin',gerente:'Gerente'})[S.role]}</span> ${S.role==='cliente'?`<button class="pri" onclick="openCart()">🛒 ${S.cart.reduce((a,c)=>a+c.qty,0)}</button>`:''}<button onclick="openLang()" title="Idioma / Language">🌐 ${S.lang.toUpperCase()}</button><button onclick="askLogout()" title="Salir">⏻</button></header>
- 
- <main>${S.role==='cliente'?cliente():S.role==='meseros'?meseros():S.role==='cocina'?cocina():admin()}</main>${S.modal||''}`}
-
-function cliente(){
- const cs=cats();const c=S.cat&&cs.includes(S.cat)?S.cat:cs[0];const o=mine();
- const boil=o&&o.status==='en_camino';
- return `<div class="side">${cs.map(x=>`<button class="${x===c?'on':''}" onclick="S.cat='${esc(x)}';render()">${esc(x)}</button>`).join('')}
- <div class="pot ${boil?'boil':''} ${S.potOpen?'open':''}" id="pot"><svg viewBox="0 0 100 90"><g class="foam"><circle cx="30" cy="30" r="6" fill="#fff" stroke="#ccc"/><circle cx="50" cy="26" r="8" fill="#fff" stroke="#ccc"/><circle cx="70" cy="30" r="6" fill="#fff" stroke="#ccc"/></g>
- <path d="M12 42h76v22a22 22 0 0 1-22 22H34a22 22 0 0 1-22-22z" fill="#c2410c"/><rect x="4" y="46" width="12" height="6" rx="3" fill="#7c2d12"/><rect x="84" y="46" width="12" height="6" rx="3" fill="#7c2d12"/>
- <g class="lid"><path d="M14 42a36 22 0 0 1 72 0z" fill="#9a3412"/><circle cx="50" cy="18" r="5" fill="#431407"/></g></svg>
- <small>${o?(o.status==='en_camino'?t('way'):o.status==='en_cocina'?t('cook'):t('sent')):t('pot')}</small></div></div>
- <div class="content"><div class="grid">${S.menu.filter(m=>m.cat===c).map(m=>`<div class="card pc" onclick="openItem('${m.id}')"><div class="em">${pic(m)}</div><div class="bub"><span class="gb gn">${esc(m.name)}</span></div><div class="bub"><span class="gb">${money(m.price)}</span>${chips(m)}<span class="gb plus" onclick="event.stopPropagation();addCart('${m.id}')">+</span></div><div class="ds">${esc(m.desc||'')}</div></div>`).join('')}</div></div>`}
-function openItem(id){const m=S.menu.find(x=>x.id===id);
- S.modal=`<div class="modal" onclick="if(event.target===this){S.modal=null;render()}"><div><div style="font-size:60px;text-align:center">${pic(m)}</div><h2>${esc(m.name)}</h2><p class="price">${money(m.price)} ${chips(m)}</p><b>${t('ing')}</b><ul style="padding-left:22px;margin:8px 0;line-height:1.8">${m.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
- <button class="pri" onclick="addCart('${m.id}')">${t('add')}</button> <button onclick="S.modal=null;render()">${t('close')}</button></div></div>`;render()}
-function addCart(id){const x=S.cart.find(c=>c.id===id);x?x.qty++:S.cart.push({id,qty:1});S.modal=null;render();toast(t('added'))}
-function openCart(){
- const rows=S.cart.map(c=>{const m=S.menu.find(x=>x.id===c.id);return m?`<div class="row"><span style="flex:1">${esc(m.name)} ×${c.qty}</span><b>${money(m.price*c.qty)}</b><button onclick="rm('${c.id}')">✕</button></div>`:''}).join('')||`<p>${t('empty')}</p>`;
- const tot=S.cart.reduce((a,c)=>a+(S.menu.find(x=>x.id===c.id)?.price||0)*c.qty,0);
- S.modal=`<div class="modal" onclick="if(event.target===this){S.modal=null;render()}"><div><h2>${t('your')}</h2>${rows}<div class="row"><span style="flex:1">${t('table')}</span><b>${esc(curMesa()||'—')}</b></div><h3>${t('total')} ${money(tot)}</h3>
- <button class="pri" ${S.cart.length?'':'disabled'} onclick="pedir()">${t('order')}</button> <button onclick="S.modal=null;render()">${t('close')}</button></div></div>`;render()}
-function rm(id){S.cart=S.cart.filter(c=>c.id!==id);openCart()}
-async function pedir(){if(!curMesa())return toast('Pide al mesero que te asigne una mesa');
- const items=S.cart.map(c=>{const m=S.menu.find(x=>x.id===c.id);return{name:m.name,emoji:m.emoji,qty:c.qty,price:m.price,ready:false}});
- const id='o'+Date.now();S.modal=null;render();
- flyIn(items);
- S.cart=[];S.mine=id;
- await save('orders',id,{table:curMesa(),items,status:'pendiente',t:Date.now(),cust:(who()||{}).id||''});}
-
-function meseros(){
- const act=S.orders.filter(o=>!['pagado','cancelado'].includes(o.status));
- return `<div class="content">${seatsHtml()}<h2>Mesas con pedidos</h2><div class="lst">${act.map(o=>`<div class="card"><b>Mesa ${esc(o.table)}</b> <span class="tag">${esc(o.status.replace('_',' '))}</span>${custTag(o)}
- ${o.items.map(i=>`<div>${esc(i.emoji)} ${esc(i.name)} ×${+i.qty} ${i.ready?'<span class="ready">✔ listo</span>':''}</div>`).join('')}
- <div class="row"><button onclick="cancelAsk('${o.id}')">Cancelar ✖</button>${o.status==='pendiente'?`<button class="pri" onclick="st('${o.id}','en_cocina')">Mandar a cocina</button>`:''}
- ${o.status==='entregado'?`<button class="pri" onclick="payAsk('${o.id}')">Pagado 💰</button>`:o.status==='en_camino'?`<button onclick="st('${o.id}','entregado')">Entregado</button>`:`<button class="ok" onclick="st('${o.id}','en_camino')">En camino 🚶</button>`}</div></div>`).join('')||'<p>Sin pedidos</p>'}</div></div>`}
-function st(id,s){const o=S.orders.find(x=>x.id===id);save('orders',id,{...o,status:s})}
-
-function cocina(){
- const act=S.orders.filter(o=>o.status==='en_cocina');
- return `<div class="content"><h2>Cocina</h2><div class="lst">${act.map(o=>`<div class="card"><b>Mesa ${esc(o.table)}</b>
- ${o.items.map((i,k)=>`<div class="row"><span style="flex:1">${esc(i.emoji)} ${esc(i.name)} ×${+i.qty}</span>${i.ready?'<span class="ready">Listo ✔</span>':`<button class="ok" onclick="ready('${o.id}',${k})">Listo</button>`}</div>`).join('')}</div>`).join('')||'<p>Sin platos pendientes (el mesero los manda a cocina)</p>'}</div></div>`}
-function ready(id,k){const o=S.orders.find(x=>x.id===id);const items=o.items.map((i,j)=>j===k?{...i,ready:true}:i);save('orders',id,{...o,items})}
-
-function admin(){const G=S.role==='gerente',tabs=[['ventas','🧾 Ventas'],['rest','🏠 Restaurante'],['cats','🗂️ Categorías'],['menu','🍽️ Platillos'],['money','💱 Moneda'],['cli','👥 Clientes'],['staff','🧑‍🍳 Trabajadores']],a=S.atab||'rest',cl=cats(),cf=S.cfg.cur||{},rt=cf.rates||{};let b='';
- if(a==='rest')b=`<div class="card" style="text-align:left"><h3>Logo y nombre</h3><div class="row">${logo(56)}<input type="file" accept="image/*" onchange="upLogo(this)"></div><div class="row"><input id="cn" value="${esc(S.cfg.name)}" placeholder="Nombre"><input id="ct" value="${esc(S.cfg.tag)}" placeholder="Lema"></div><h3>Redes y contacto</h3><div class="row"><input id="ctt" value="${esc(S.cfg.tt||'')}" placeholder="TikTok https://..."><input id="cig" value="${esc(S.cfg.ig||'')}" placeholder="Instagram https://..."></div><div class="row"><input id="cfb" value="${esc(S.cfg.fb||'')}" placeholder="Facebook https://..."><input id="cwa" value="${esc(S.cfg.wa||'')}" placeholder="WhatsApp: número con lada"></div><div class="row"><input id="cwm" value="${esc(S.cfg.wam||'')}" placeholder="Mensaje inicial de WhatsApp"></div><h3>Ayuda</h3><div class="row"><input id="chp" value="${esc(S.cfg.help||'')}" placeholder="Texto de ayuda"></div><button class="pri" onclick="saveCfg()">Guardar</button></div>`;
- if(a==='cats')b=`<div class="card" style="text-align:left"><h3>Categorías del menú</h3><p class="ds">Aparecen en la barra izquierda del cliente.</p>${cl.map((c,i)=>`<div class="row"><input id="cat_${i}" value="${esc(c)}"><button class="ok" onclick="renCat(${i})">Guardar</button><button onclick="delCat(${i})">Borrar</button></div>`).join('')}<h3>Nueva categoría</h3><div class="row"><input id="newcat" placeholder="Ej. Platos fríos, Menú infantil"><button class="pri" onclick="addCat()">Agregar</button></div></div>`;
- if(a==='menu')b=`<div class="row"><button class="pri" onclick="newItem()">+ Nuevo platillo</button><select onchange="S.mf=this.value;render()"><option value="">🔎 Todas las categorías</option>${cl.map(c=>`<option ${S.mf===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div><div class="lst" style="margin-top:12px">${S.menu.filter(m=>!S.mf||m.cat===S.mf).map(m=>`<div class="card" id="m_${m.id}"><div class="em" style="font-size:40px;padding:6px">${pic(m)}</div><div class="row"><input type="file" accept="image/*" onchange="upImg('${m.id}',this)">${m.img?`<button onclick="saveItem('${m.id}','')">Quitar</button>`:''}</div><div class="row"><input style="width:60px" value="${esc(m.emoji)}" data-f="emoji"><input value="${esc(m.name)}" data-f="name"></div><div class="row"><select data-f="cat">${[...new Set([...cl,m.cat])].map(c=>`<option ${c===m.cat?'selected':''}>${esc(c)}</option>`).join('')}</select><input type="number" style="width:90px" value="${+m.price}" data-f="price"></div><div class="row"><select data-f="size">${[['','Tamaño: —'],['half','Media'],['full','Porción']].map(o=>`<option value="${o[0]}" ${o[0]===(m.size||'')?'selected':''}>${o[1]}</option>`).join('')}</select><select data-f="temp">${[['','Temp: —'],['hot','Caliente'],['cold','Frío']].map(o=>`<option value="${o[0]}" ${o[0]===(m.temp||'')?'selected':''}>${o[1]}</option>`).join('')}</select></div><input value="${esc(m.ing.join(', '))}" data-f="ing" placeholder="Ingredientes, separados por coma"><input value="${esc(m.desc||'')}" data-f="desc" placeholder="Descripción corta" style="margin-top:6px"><div class="row"><button class="ok" onclick="saveItem('${m.id}')">Guardar</button><button onclick="del('menu','${m.id}')">Borrar</button></div></div>`).join('')}</div>`;
- if(a==='money')b=`<div class="card" style="text-align:left"><h3>Moneda</h3><p class="ds">Los precios del menú se escriben en pesos (MXN). El cliente elige su moneda en la ventana del logo.</p><div class="row"><select id="cmode"><option value="manual" ${cf.mode!=='auto'?'selected':''}>Manual</option><option value="auto" ${cf.mode==='auto'?'selected':''}>Automático (internet) + %</option></select><input id="cpct" type="number" step="0.1" value="${+cf.pct||0}" placeholder="% extra"></div><p class="ds">${cf.mode==='auto'?(S.autoOk===false?'No se pudo obtener el tipo de cambio en línea; se usa el valor manual.':S.autoOk?'Tipo de cambio en línea activo.':'Consultando…'):''}</p><h3>Valor manual (cuántos pesos vale 1)</h3><div class="row"><span>1 USD =</span><input id="rUSD" type="number" step="0.01" value="${+rt.USD||''}"></div><div class="row"><span>1 EUR =</span><input id="rEUR" type="number" step="0.01" value="${+rt.EUR||''}"></div><div class="row"><span>1 JPY =</span><input id="rJPY" type="number" step="0.001" value="${+rt.JPY||''}"></div><button class="pri" onclick="saveCur()">Guardar</button></div>`;
- if(a==='cli')b=`<div class="card" style="text-align:left;margin-bottom:12px"><h3>Clientes registrados (${S.custs.length})</h3>${S.custs.map(c=>`<div class="row">${G?'':`<input id="cm_${c.id}" style="width:70px" value="${esc(c.mesa||'')}" placeholder="Mesa"><button class="ok" onclick="setMesa('${c.id}')">OK</button>`}<span style="flex:1">${esc(c.name)} · ${esc(c.email)} · ${esc(c.phone)} · 🎂 ${esc(c.bday)} · ${+c.visits||0} visitas</span><button onclick="del('customers','${c.id}')">Borrar</button></div>`).join('')}</div><div class="card" style="text-align:left"><h3>Cuentas de mesas</h3><div class="row"><input id="na_m" placeholder="Mesa (ej. 2)" style="width:110px"><input id="na_u" placeholder="Usuario (ej. mesa2)"><input id="na_p" placeholder="Contraseña"></div><button class="ok" onclick="addAcct()">Crear cuenta</button>${S.accts.map(x=>`<div class="row"><span style="flex:1">Mesa ${esc(x.mesa)} · ${esc(x.user)} · clave: ${esc(x.p)}</span><button onclick="del('accounts','${x.id}')">Borrar</button></div>`).join('')}</div>`;
- if(a==='staff'&&!G)b=`<div class="card" style="text-align:left;margin-bottom:12px"><h3>Trabajadores (${staffList().length})</h3><p class="ds">Cada persona entra con su usuario y contraseña. Los usuarios admin, gerente, mesero y cocina vienen de fábrica: cámbiales la contraseña.</p>${staffList().map(s=>`<div class="card" style="text-align:left;margin-bottom:8px"><div class="row"><input id="st_n_${s.id}" value="${esc(s.name||'')}" placeholder="Nombre"><span class="tag">${ROLES[s.r]||esc(s.r)}</span></div><div class="row"><input id="st_u_${s.id}" value="${esc(s.user)}" placeholder="Usuario" autocapitalize="none"><input id="st_p_${s.id}" value="${esc(s.p)}" placeholder="Contraseña"></div><div class="row">${s.def?'':`<select id="st_r_${s.id}">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${k===s.r?'selected':''}>${v}</option>`).join('')}</select>`}<button class="ok" onclick="saveStaff('${s.id}')">Guardar</button>${s.def?'':`<button onclick="delStaff('${s.id}')">Borrar</button>`}</div></div>`).join('')}</div><div class="card" style="text-align:left"><h3>Nuevo trabajador</h3><div class="row"><input id="ns_n" placeholder="Nombre"><select id="ns_r">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${k==='meseros'?'selected':''}>${v}</option>`).join('')}</select></div><div class="row"><input id="ns_u" placeholder="Usuario" autocapitalize="none"><input id="ns_p" placeholder="Contraseña"></div><button class="pri" onclick="addStaff()">Crear trabajador</button></div>`;
- if(a==='ventas')b=ventasTab();if(G)b=b.replace(new RegExp('<button onclick="del[^>]*(customers|accounts)[^>]*>Borrar</button>','g'),'');
- return `<div class="content"><h2>Administración</h2><div class="row" style="flex-wrap:wrap;margin-bottom:14px">${tabs.filter(x=>!G||(x[0]!=='rest'&&x[0]!=='staff')).map(x=>`<button class="${a===x[0]?'on':''}" onclick="S.atab='${x[0]}';render()">${x[1]}</button>`).join('')}</div>${G&&a==='rest'?'':b}</div>`}
-function adminOld(){
- return `<div class="content"><h2>Administración</h2><div class="card" style="text-align:left;margin-bottom:12px"><b>Restaurante</b>
- <div class="row">${logo(48)}<input type="file" accept="image/*" onchange="upLogo(this)"></div><div class="row"><input id="cn" value="${esc(S.cfg.name)}" placeholder="Nombre"><input id="ct" value="${esc(S.cfg.tag)}" placeholder="Lema"></div><div class="row"><input id="ctt" value="${esc(S.cfg.tt||'')}" placeholder="TikTok https://..."><input id="cig" value="${esc(S.cfg.ig||'')}" placeholder="Instagram https://..."></div><div class="row"><input id="cfb" value="${esc(S.cfg.fb||'')}" placeholder="Facebook https://..."><input id="cwa" value="${esc(S.cfg.wa||'')}" placeholder="WhatsApp: número con lada"></div><input id="cwm" value="${esc(S.cfg.wam||'')}" placeholder="Mensaje inicial de WhatsApp"><input id="chp" value="${esc(S.cfg.help||'')}" placeholder="Texto de ayuda" style="margin-top:6px"><button style="margin-top:6px" onclick="saveCfg()">Guardar</button></div>
- <div class="card" style="text-align:left;margin-bottom:12px"><b>Clientes registrados (${S.custs.length})</b>${S.custs.map(c=>`<div class="row"><span style="flex:1">${esc(c.name)} · ${esc(c.email)} · ${esc(c.phone)} · 🎂 ${esc(c.bday)} · ${+c.visits||0} visitas</span><button onclick="del('customers','${c.id}')">Borrar</button></div>`).join('')}</div>
- <div class="card" style="text-align:left;margin-bottom:12px"><b>Cuentas de clientes (mesas)</b><div class="row"><input id="na_m" placeholder="Mesa (ej. 2)" style="width:110px"><input id="na_u" placeholder="Usuario (ej. mesa2)"><input id="na_p" placeholder="Contraseña"></div><button class="ok" onclick="addAcct()">Crear cuenta</button>${S.accts.map(a=>`<div class="row"><span style="flex:1">Mesa ${esc(a.mesa)} · ${esc(a.user)} · clave: ${esc(a.p)}</span><button onclick="del('accounts','${a.id}')">Borrar</button></div>`).join('')}</div>
- <button class="pri" onclick="newItem()">+ Nuevo platillo</button>
- <div class="lst" style="margin-top:12px">${S.menu.map(m=>`<div class="card" id="m_${m.id}"><div class="em" style="font-size:40px;padding:6px">${pic(m)}</div><div class="row"><input type="file" accept="image/*" onchange="upImg('${m.id}',this)">${m.img?`<button onclick="saveItem('${m.id}','')">Quitar</button>`:''}</div><div class="row"><input style="width:60px" value="${esc(m.emoji)}" data-f="emoji"><input value="${esc(m.name)}" data-f="name"></div>
- <div class="row"><input value="${esc(m.cat)}" data-f="cat"><input type="number" style="width:90px" value="${+m.price}" data-f="price"></div>
- <input value="${esc(m.ing.join(', '))}" data-f="ing" placeholder="Ingredientes, separados por coma"><input value="${esc(m.desc||'')}" data-f="desc" placeholder="Descripción corta" style="margin-top:6px">
- <div class="row"><button class="ok" onclick="saveItem('${m.id}')">Guardar</button><button onclick="del('menu','${m.id}')">Borrar</button></div></div>`).join('')}</div></div>`}
-function saveItem(id,img){const g=f=>document.querySelector(`#m_${id} [data-f=${f}]`).value;
- save('menu',id,{emoji:g('emoji'),name:g('name'),cat:g('cat'),price:+g('price')||0,ing:g('ing').split(',').map(s=>s.trim()).filter(Boolean),desc:g('desc'),size:g('size'),temp:g('temp'),img:img??((S.menu.find(x=>x.id===id)||{}).img||'')});toast('Guardado')}
-function newItem(){const id='m'+Date.now();save('menu',id,{emoji:'🍽️',name:'Nuevo platillo',cat:cats()[0]||'Platos',price:0,ing:[]})}
-const FBCFG={apiKey:"AIzaSyD4Ydha45FRuz7CIJsr0Og5HOcfuMUSe14",authDomain:"restauranrw-1.firebaseapp.com",projectId:"restauranrw-1",storageBucket:"restauranrw-1.firebasestorage.app",messagingSenderId:"797670362218",appId:"1:797670362218:web:b09a906fa6abf8b7c30e13"};
-const imgSrc=i=>String(i).startsWith('data:')?i:'/_blob/'+i;
-const toData=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});
-Object.assign(T.es,{google:'Continuar con Google'});Object.assign(T.en,{google:'Continue with Google'});Object.assign(T.zh,{google:'使用 Google 登录'});
-const gBtn=m=>S.db&&firebase.auth?`<button style="width:100%;margin-top:8px" onclick="gSignIn('${m}')">🔵 ${t('google')}</button>`:'';
-async function gSignIn(mode){let u;
- try{const r=await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider());u=r.user;firebase.auth().signOut().catch(()=>{})}
- catch(e){const c=e.code||'';if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')return;
-  return toast(c==='auth/operation-not-supported-in-this-environment'?'Google solo funciona con la app publicada en un enlace https, no abriendo el archivo desde la computadora.':c==='auth/unauthorized-domain'?'Falta autorizar este dominio en Firebase (Authentication → Configuración → Dominios autorizados)':c==='auth/operation-not-allowed'?'Falta activar Google en Firebase (Authentication → Método de acceso)':c==='auth/popup-blocked'?'El navegador bloqueó la ventana de Google. Permite ventanas emergentes.':'Google: '+(c||e.message))}
- const email=(u.email||'').toLowerCase();let c=S.custs.find(x=>x.email===email);
- if(!c){const id='g'+u.uid;const d={name:u.displayName||email,email,phone:'',bday:'',p:'',google:true,visits:0};if(!(await save('customers',id,d)))return;c={...d,id}}
- if(mode==='guest'){if(!S.cur||!S.cur.mesa)return toast('Esta tablet no tiene mesa asignada');S.guest=c.id;S.modal=null;const{id:_,...r}=c;save('customers',c.id,{...r,seat:S.cur.mesa,seatAt:Date.now()});render()}
- else{S.user=email;S.cur=c;S.role='cliente';S.atab='rest';S.mesa=c.mesa||null;if(c.mesa)S.table=c.mesa;S.modal=null;render()}}
-const LS='resto_v1';
-function persist(){if(!S.local)return;try{localStorage.setItem(LS,JSON.stringify({staff:S.staff,accts:S.accts,custs:S.custs,menu:S.menu,orders:S.orders,cfg:S.cfg}))}catch(e){}}
-function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d)Object.assign(S,d)}catch(e){}}
-addEventListener('storage',e=>{if(e.key===LS&&S.local&&S.user!==undefined){loadLocal();render()}});
-init();
-</script></body></html>
+function delCat(i){const a=[...cats()],o=a[i];if(S.menu.some(m=>m.cat===o))return toast('Primero mueve o borra sus platillos');a.splice(i,1);saveCats(
